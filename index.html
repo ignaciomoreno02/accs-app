@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Cartera a medias</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cartera"><meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#111111" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23191919'/%3E%3Cpath d='M16 6a10 10 0 0 0 0 20z' fill='%23338ced'/%3E%3Cpath d='M17.5 6a10 10 0 0 1 0 20z' fill='%23e76624'/%3E%3C/svg%3E">
+<style>:root{color-scheme:light;--bg:#f6f6f4;--sf:#fff;--ink:#191919;--ink2:#636363;--line:#e5e5e1;--soft:#efefec;--s1:#257de0;--s2:#f47230;--wash:#257de01a;--up:#006c10;--down:#b92728;--warn:#8a5b00;--warnbg:#fff4da;--btn:#191919;--btnt:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--sf:#191919;--ink:#efefef;--ink2:#a3a3a3;--line:#2d2d2d;--soft:#262626;--s1:#338ced;--s2:#e76624;--wash:#338ced22;--up:#3ccb52;--down:#f47b7c;--warn:#f0bd55;--warnbg:#332812;--btn:#efefef;--btnt:#191919}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+h1{font-size:1.35rem;margin:0;letter-spacing:-.01em}h2{font-size:1.05rem;margin:0}p{margin:0}
+.app{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:100vh}
+nav.side{padding:24px 12px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px}
+nav.side b{padding:0 12px 16px;font-size:1.05rem}
+.nv{border:0;background:none;text-align:left;padding:9px 12px;border-radius:8px;color:var(--ink2);min-height:40px}.nv:hover{background:var(--soft)}.nv[aria-current]{background:var(--soft);color:var(--ink);font-weight:600}
+main{padding:24px clamp(16px,3vw,40px) 120px;max-width:1120px;width:100%}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}.top h1{flex:1;min-width:110px}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px;max-width:100%}.seg button{border:0;background:none;padding:7px 14px;border-radius:8px;color:var(--ink2);min-height:38px;white-space:nowrap}.seg button[aria-pressed=true]{background:var(--sf);color:var(--ink);font-weight:600;box-shadow:0 1px 2px #0002}
+.seg.sm button{padding:4px 10px;min-height:32px;font-size:.875rem}
+.scope{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.chk{display:inline-flex;gap:8px;align-items:center;font-size:.92rem;min-height:38px}.chk input{width:18px;height:18px;accent-color:var(--s1);flex:none}
+.btn{border:1px solid var(--line);background:var(--sf);border-radius:9px;padding:8px 14px;min-height:40px}.btn:hover{border-color:var(--ink2)}.btn.p{background:var(--btn);color:var(--btnt);border-color:var(--btn);font-weight:600}.btn.q{border-color:transparent;background:none;color:var(--ink2)}.btn.d{color:var(--down)}.btn.sm{min-height:34px;padding:4px 10px;font-size:.875rem}.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}.card>header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hero .big{font-size:clamp(2rem,6vw,2.8rem);font-weight:650;letter-spacing:-.03em;line-height:1.1}.hero{margin-bottom:20px}.mut{color:var(--ink2)}.s{font-size:.875rem}
+.up{color:var(--up)}.down{color:var(--down)}
+.split{display:flex;gap:2px;height:8px;margin:14px 0 8px;border-radius:4px;overflow:hidden;max-width:520px}.split i{display:block}.c1{background:var(--s1)}.c2{background:var(--s2)}
+.key{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:.875rem;color:var(--ink2)}.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.key i.l{height:2px;width:16px;vertical-align:middle;border-radius:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;background:var(--line);gap:1px;overflow:hidden;margin-bottom:16px}.stats>div{padding:14px 16px;background:var(--sf);min-width:0}.stats b{display:block;font-size:1.15rem;font-weight:620;margin-top:2px}.stats span{font-size:.85rem;color:var(--ink2)}
+.tw{overflow-x:auto;margin:0 -18px;padding:0 18px}table{border-collapse:collapse;width:100%;font-size:.93rem}th{font-weight:500;color:var(--ink2);text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:.85rem}td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0}th:last-child,td:last-child{padding-right:0}tr:last-child td{border-bottom:0}td.l,th.l{text-align:left}td.w{white-space:normal;min-width:130px}
+tr[data-act]{cursor:pointer}tr[data-act]:hover td{background:var(--soft)}
+.tk{background:none;border:0;padding:0;text-align:left;font-weight:600}.tag{display:inline-block;font-size:.78rem;color:var(--ink2);border:1px solid var(--line);border-radius:5px;padding:0 6px;font-weight:400;margin-left:6px;vertical-align:1px}
+.al{list-style:none;margin:0;padding:0}.al li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;justify-content:space-between;align-items:center}.al li:last-child{border:0;padding-bottom:0}
+.note{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.93rem}
+.goal{padding:16px 0;border-bottom:1px solid var(--line)}.goal:first-of-type{padding-top:0}.goal:last-child{border:0;padding-bottom:0}.goal .r{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.bar{height:8px;border-radius:4px;background:var(--wash);margin:10px 0 8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--s1);border-radius:4px}
+.hb{display:grid;grid-template-columns:minmax(90px,150px) 1fr 108px;gap:10px;align-items:center;padding:6px 0;font-size:.93rem}.hb .t{height:14px}.hb .t i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--s1);min-width:2px}.hb>span:last-child{text-align:right}.hb>span:first-child{overflow-wrap:anywhere}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.g2>.card{margin:0}.g2{margin-bottom:16px}
+.chart{position:relative;touch-action:pan-y}.chart svg{display:block;width:100%;height:auto;overflow:visible}.chart text{font-size:12px;fill:var(--ink2)}.tip{position:absolute;pointer-events:none;background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.82rem;box-shadow:0 4px 14px #0002;white-space:nowrap;z-index:2;top:0}.tip[hidden]{display:none}
+details summary{cursor:pointer;color:var(--ink2);font-size:.875rem;padding:8px 0}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--sf);color:var(--ink);overflow:auto}dialog.wide{width:min(820px,calc(100vw - 24px))}dialog::backdrop{background:#0007}dialog form,dialog .in{padding:22px}dialog h2{font-size:1.2rem;margin-bottom:14px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f>.x{grid-column:1/-1}label.fl{display:block;font-size:.875rem;color:var(--ink2)}label.fl>*:not(small):not(span){display:block;width:100%;margin-top:4px;color:var(--ink)}small{color:var(--ink2);font-size:.82rem}
+input:not([type=checkbox]):not([type=radio]),select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 11px;min-height:42px;font-size:16px;width:100%;min-width:0}textarea{min-height:64px;resize:vertical}
+.ft{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}.ft .sp{flex:1}.err{color:var(--down);font-size:.9rem;margin-top:10px}.calc{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:.93rem}
+.mon{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.mon label{display:flex;align-items:center;gap:5px;font-size:.875rem;min-height:34px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;background:var(--btn);color:var(--btnt);padding:11px 16px;border-radius:10px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 24px);z-index:30;font-size:.93rem}.toast button{background:none;border:0;color:inherit;font-weight:650;text-decoration:underline;padding:4px}
+.empty{padding:28px 0;text-align:center;color:var(--ink2)}.empty .btn{margin-top:14px;color:var(--ink)}.empty .btn.p{color:var(--btnt)}
+.tabs{display:none}.wel{max-width:560px;margin:0 auto;padding:clamp(32px,10vh,96px) 20px}.wel h1{font-size:2rem;letter-spacing:-.03em;line-height:1.15;margin-bottom:12px}.wel .btn{display:block;width:100%;text-align:left;padding:16px;margin-top:10px}.wel .btn small{display:block;font-weight:400;margin-top:2px}.wel .btn.p small{color:inherit;opacity:.8}
+ol.st{padding-left:20px;margin:0 0 16px}ol.st li{margin-bottom:8px}.sync{margin-top:auto;padding:12px;font-size:.82rem;color:var(--ink2)}
+.cards{display:none}
+@media(max-width:820px){.app{display:block}nav.side{display:none}main{padding:16px 16px 110px}.tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0;background:var(--sf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:10}.tabs button{border:0;background:none;padding:14px 2px;font-size:.78rem;color:var(--ink2);min-height:52px}.tabs button[aria-current]{color:var(--ink);font-weight:650;box-shadow:inset 0 2px var(--ink)}.stats{grid-template-columns:1fr 1fr}.g2{grid-template-columns:minmax(0,1fr)}.scope .seg{width:100%}.scope .seg button{flex:1;padding:7px 6px}.toast{bottom:84px}
+.desk{display:none}.cards{display:block}.row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border:0;border-bottom:1px solid var(--line);background:none;width:100%;text-align:left}.row:last-child{border:0}.row>span:last-child{text-align:right;white-space:nowrap}.row small{display:block;margin-top:2px}}
+@media(max-width:420px){.f{grid-template-columns:1fr 1fr;gap:10px}.hb{grid-template-columns:92px 1fr 92px}.mon{grid-template-columns:repeat(4,1fr)}}
+@media print{nav,.tabs,.top .btn,.scope{display:none!important}.app{display:block}.card{break-inside:avoid}}
+</style></head><body><div id="app"></div><div id="toast" aria-live="polite"></div><script>
+// ---------- Motor de cálculo (sin interfaz) ----------
+const E = (() => {
+  const HALF = 0.5;
+  const live = o => Object.values(o || {}).filter(x => !x.del);
+  const newDoc = () => ({ v: 1, assets: {}, tx: {}, goals: {}, meta: {}, prices: {} });
+  const ORDER = { split: 0, scrip: 1, buy: 2, div: 3, fee: 4, settle: 4, sell: 5 };
+  const sortTx = l => l.slice().sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (ORDER[a.type] - ORDER[b.type]) || (a.c || 0) - (b.c || 0));
+  const addDays = (d, n) => { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+  const addMonths = (d, n) => { const [y, m, dd] = d.split('-').map(Number); const t = new Date(Date.UTC(y, m - 1 + n, 1, 12)); const last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate(); t.setUTCDate(Math.min(dd, last)); return t.toISOString().slice(0, 10); };
+  const days = (a, b) => (Date.parse(b + 'T12:00Z') - Date.parse(a + 'T12:00Z')) / 864e5;
+  // último elemento con fecha <= d en [[fecha, valor]...] ordenado
+  const at = (arr, d) => { let lo = 0, hi = arr.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (arr[m][0] <= d) { r = m; lo = m + 1; } else hi = m - 1; } return r; };
+
+  // importes en EUR de un movimiento
+  const amt = t => {
+    const fx = t.fx || 1, fee = t.fee || 0;
+    if (t.type === 'buy') return t.qty * t.price * fx + fee;
+    if (t.type === 'sell') return t.qty * t.price * fx - fee;
+    if (t.type === 'div') return (t.gross - (t.whO || 0)) * fx - (t.whE || 0) - fee;
+    if (t.type === 'fee' || t.type === 'settle') return t.amount;
+    return 0;
+  };
+  // entrada (+) o salida (-) de dinero
+  const cash = t => ({ buy: -1, sell: 1, div: 1, fee: -1 }[t.type] || 0) * amt(t);
+
+  // FIFO sobre una lista de movimientos de un mismo valor; cada mov puede llevar _k (escala) y _s (zona)
+  function run(txs) {
+    let lots = []; const sales = [], steps = []; let div = 0, divNet = 0, fees = 0, over = 0;
+    for (const t of sortTx(txs)) {
+      const k = t._k ?? 1;
+      if (t.type === 'buy') { const q = t.qty * k; lots.push({ q, cost: amt(t) * k, loc: q * t.price, date: t.date, s: t._s, id: t.id }); fees += (t.fee || 0) * k; }
+      else if (t.type === 'split') { for (const l of lots) if (l.s === t._s) l.q *= t.ratio; }
+      else if (t.type === 'scrip') { const mine = lots.filter(l => l.s === t._s), q0 = mine.reduce((a, l) => a + l.q, 0); if (q0 > 0) { const f = (q0 + t.qty * k) / q0; mine.forEach(l => l.q *= f); } else over = 1; }
+      else if (t.type === 'sell') {
+        let q = t.qty * k, cost = 0; const from = []; fees += (t.fee || 0) * k;
+        while (q > 1e-9 && lots.length) {
+          const l = lots[0], u = Math.min(q, l.q), f = u / l.q;
+          cost += l.cost * f; from.push({ date: l.date, q: u, cost: l.cost * f, id: l.id });
+          l.cost -= l.cost * f; l.loc -= l.loc * f; l.q -= u; q -= u;
+          if (l.q < 1e-9) lots.shift();
+        }
+        if (q > 1e-6) over = q;
+        sales.push({ t, date: t.date, q: t.qty * k, proceeds: amt(t) * k, cost, gain: amt(t) * k - cost, from });
+      } else if (t.type === 'div') { div += t.gross * (t.fx || 1) * k; divNet += amt(t) * k; }
+      else if (t.type === 'fee') fees += t.amount * k;
+      steps.push([t.date, { q: lots.reduce((a, l) => a + l.q, 0), cost: lots.reduce((a, l) => a + l.cost, 0), type: t.type }]);
+    }
+    return { lots, sales, steps, div, divNet, fees, over, q: lots.reduce((a, l) => a + l.q, 0), cost: lots.reduce((a, l) => a + l.cost, 0), loc: lots.reduce((a, l) => a + l.loc, 0), realized: sales.reduce((a, s) => a + s.gain, 0) };
+  }
+  const group = txs => { const g = {}; for (const t of txs) if (t.asset) (g[t.asset] ||= []).push(t); return g; };
+
+  const baseCur = c => c === 'GBX' ? 'GBP' : c;
+  const fxAt = (env, cur, d) => {
+    if (cur === 'EUR' || !cur) return 1;
+    const a = env.fx[baseCur(cur)]; if (!a || !a.length) return null;
+    const i = at(a, d); return (i < 0 ? a[0][1] : a[i][1]) * (cur === 'GBX' ? .01 : 1);
+  };
+  // serie de precios: cierres + precios de compra/venta donde no hay cierre
+  function priceSeries(doc, id) {
+    const m = new Map();
+    for (const t of live(doc.tx)) if (t.asset === id && (t.type === 'buy' || t.type === 'sell') && t.price > 0) m.set(t.date, t.price);
+    for (const [d, p] of (doc.prices[id]?.d || [])) m.set(d, p);
+    return [...m].sort((a, b) => a[0] < b[0] ? -1 : 1);
+  }
+  const fxOr = (env, cur, d, txs) => { const f = fxAt(env, cur, d); if (f != null) return f; const l = sortTx(txs.filter(t => t.fx && t.asset)).pop(); return l ? l.fx : 1; };
+
+  // split posterior al último precio conocido
+  const adj = (p, d, txs, to) => { for (const t of txs) if (t.type === 'split' && t.date > d && t.date <= to) p /= t.ratio; return p; };
+  // parts: [{doc, k, s}]
+  function portfolio(parts, env, today) {
+    const pos = [];
+    for (const { doc, k, s } of parts) {
+      const g = group(live(doc.tx));
+      for (const a of live(doc.assets)) {
+        const txs = (g[a.id] || []).map(t => ({ ...t, _k: k, _s: s })), r = run(txs), ps = priceSeries(doc, a.id);
+        const cl = doc.prices[a.id]?.d || [], i = at(ps, today), price = i < 0 ? null : adj(ps[i][1], ps[i][0], txs, today), pdate = i < 0 ? null : ps[i][0];
+        const fx = fxOr(env, a.cur, today, txs), value = price == null ? 0 : r.q * price * fx;
+        const j = at(cl, today), prev = j > 0 && cl[j][0] === pdate ? cl[j - 1][1] : null;
+        // no comparar cierres si hubo split entre medias
+        const sp = prev != null && txs.some(t => t.type === 'split' && t.date > cl[j - 1][0] && t.date <= cl[j][0]);
+        const dayChg = prev != null && !sp ? r.q * (price - prev) * fx : 0;
+        const fxBuy = r.loc > 0 ? r.lots.reduce((x, l) => x + l.cost, 0) / r.loc : fx; // incluye comisión
+        const curGain = a.cur === 'EUR' || !r.loc ? 0 : r.loc * (fx - wfx(r, txs));
+        pos.push({ a, s, k, ...r, txs, price, pdate, fromTx: !cl.length, fx, value, unreal: value - r.cost, dayChg, dayPct: prev && !sp ? price / prev - 1 : null, curGain, total: value - r.cost + r.realized + r.divNet - r.fees + feesInCost(txs), fxBuy });
+      }
+    }
+    return pos;
+  }
+  // tipo de cambio medio (ponderado) de los lotes vivos
+  function wfx(r, txs) { const by = Object.fromEntries(txs.map(t => [t.id, t])); let n = 0, d = 0; for (const l of r.lots) { n += l.loc * (by[l.id].fx || 1); d += l.loc; } return d ? n / d : 1; }
+  // comisiones de compra/venta ya están en coste/ingreso: se devuelven para no restarlas dos veces
+  const feesInCost = txs => txs.reduce((a, t) => a + (t.type === 'buy' || t.type === 'sell' ? (t.fee || 0) * (t._k ?? 1) : 0), 0);
+
+  function totals(pos, parts) {
+    const z = { value: 0, cost: 0, unreal: 0, realized: 0, div: 0, divNet: 0, fees: 0, day: 0, cur: 0, total: 0, bought: 0 };
+    for (const p of pos) { z.value += p.value; z.cost += p.cost; z.unreal += p.unreal; z.realized += p.realized; z.div += p.div; z.divNet += p.divNet; z.fees += p.fees; z.day += p.dayChg; z.cur += p.curGain; z.total += p.total; }
+    for (const { doc, k } of parts) for (const t of live(doc.tx)) { if (t.type === 'buy') z.bought += amt(t) * k; if (t.type === 'fee' && !t.asset) { z.fees += t.amount * k; z.total -= t.amount * k; } }
+    return z;
+  }
+  function flows(parts) { const f = []; for (const { doc, k } of parts) for (const t of live(doc.tx)) { const c = cash(t) * k; if (c) f.push([t.date, c, t.type]); } return f.sort((a, b) => a[0] < b[0] ? -1 : 1); }
+  function xirr(fl, value, today) {
+    const f = fl.map(x => [x[0], x[1]]); if (value) f.push([today, value]);
+    if (!f.some(x => x[1] > 0) || !f.some(x => x[1] < 0)) return null;
+    const d0 = f[0][0]; if (days(d0, today) < 30) return null;
+    const npv = r => f.reduce((a, [d, c]) => a + c / Math.pow(1 + r, days(d0, d) / 365), 0);
+    let lo = -0.9999, hi = 10; if (npv(lo) * npv(hi) > 0) return null;
+    for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; if (npv(lo) * npv(m) <= 0) hi = m; else lo = m; }
+    return (lo + hi) / 2;
+  }
+  function model(parts, env) {
+    const m = [];
+    for (const { doc, k, s } of parts) { const g = group(live(doc.tx)); for (const a of live(doc.assets)) if (g[a.id]) { const txs = g[a.id].map(t => ({ ...t, _k: k, _s: s })); m.push({ a, txs, steps: run(txs).steps, ps: priceSeries(doc, a.id) }); } }
+    return m;
+  }
+  function valueAt(m, env, d, before) {
+    let v = 0, c = 0;
+    for (const x of m) {
+      let i = at(x.steps, d);
+      if (before) while (i >= 0 && x.steps[i][0] === d && x.steps[i][1].type !== 'split' && x.steps[i][1].type !== 'scrip') i--;
+      if (i < 0) continue; const st = x.steps[i][1]; c += st.cost; if (st.q < 1e-9 || !x.ps.length) continue;
+      const j = Math.max(0, at(x.ps, d)); let p = x.ps[j][1];
+      // split posterior al último precio conocido: ajustar
+      for (const t of x.txs) if (t.type === 'split' && t.date > x.ps[j][0] && t.date <= d) p /= t.ratio;
+      v += st.q * p * fxOr(env, x.a.cur, d, x.txs);
+    }
+    return { v, c };
+  }
+  function series(parts, env, from, to, n = 160) {
+    const m = model(parts, env), total = Math.max(1, Math.round(days(from, to))), step = Math.max(1, Math.ceil(total / n)), out = [];
+    for (let i = total; i >= 0; i -= step) { const d = addDays(to, i - total); out.push({ d: addDays(from, i), ...valueAt(m, env, addDays(from, i)) }); }
+    return out.reverse();
+  }
+  // rentabilidad ponderada por tiempo: encadena tramos entre entradas/salidas
+  function twr(parts, env, from, to) {
+    const m = model(parts, env), fl = flows(parts).filter(f => f[2] !== 'fee' && f[0] > from && f[0] <= to), ds = [...new Set(fl.map(f => f[0]))];
+    let prev = valueAt(m, env, from).v, g = 1, started = prev > 0;
+    for (const d of ds) { const b = valueAt(m, env, d, true).v + fl.filter(f => f[0] === d && f[2] === 'div').reduce((a, f) => a + f[1], 0); if (prev > 0) { g *= b / prev; started = true; } prev = valueAt(m, env, d).v; }
+    const end = valueAt(m, env, to).v; if (prev > 0) g *= end / prev;
+    return started || prev > 0 ? g - 1 : null;
+  }
+  // mismo dinero, mismas fechas, en el índice
+  function benchSeries(parts, env, pts, ps, cur) {
+    if (!ps.length) return null; const start = pts.findIndex(p => p.d >= ps[0][0] && p.v > 0); if (start < 0) return null;
+    const px = d => ps[Math.max(0, at(ps, d))][1] * (fxAt(env, cur, d) ?? 1); let u = pts[start].v / px(pts[start].d); const fl = flows(parts).filter(f => f[2] === 'buy' || f[2] === 'sell');
+    return pts.map((p, i) => { if (i < start) return null; if (i > start) for (const f of fl) if (f[0] > pts[i - 1].d && f[0] <= p.d) u += -f[1] / px(f[0]); return Math.max(0, u * px(p.d)); });
+  }
+  // previsión de dividendos brutos de los próximos 12 meses: {mes 'YYYY-MM': EUR}
+  function divForecast(pos, today) {
+    const out = {}, by = {}; const start = today.slice(0, 7);
+    const months = Array.from({ length: 12 }, (_, i) => addMonths(start + '-01', i).slice(0, 7)); months.forEach(m => out[m] = 0);
+    for (const p of pos) {
+      if (p.q < 1e-9) continue; let ann = 0;
+      const put = (mm, e) => { const m = months.find(x => +x.slice(5) === mm); out[m] += e; ann += e; };
+      if (p.a.divYear > 0) { const ms = p.a.divMonths?.length ? p.a.divMonths : [6]; ms.forEach(mm => put(mm, p.a.divYear / ms.length * p.q * p.fx)); }
+      else for (const t of p.txs) if (t.type === 'div' && t.date > addMonths(today, -12) && t.date <= today) {
+        let i = at(p.steps, t.date); while (i > 0 && p.steps[i][0] === t.date && p.steps[i][1].type !== 'div') i--;
+        let q = p.steps[i][1].q; for (const s of p.txs) if (s.type === 'split' && s.date > t.date) q *= s.ratio;
+        // si luego se vendió todo antes del cobro no hay base: usar importe tal cual
+        put(+t.date.slice(5, 7), q > 0 ? t.gross * p.k / q * p.q * p.fx : 0);
+      }
+      by[p.s + '|' + p.a.id] = ann;
+    }
+    return { months: out, by, total: Object.values(out).reduce((a, b) => a + b, 0) };
+  }
+  // saldo entre hermanos: >0 => B debe a A
+  function balance(doc) {
+    let a = 0;
+    for (const t of live(doc.tx)) {
+      if (t.type === 'settle') { a += (t.paidBy === 'a' ? 1 : -1) * t.amount; continue; }
+      if (t.paidBy !== 'a' && t.paidBy !== 'b') continue;
+      a += (t.paidBy === 'a' ? 1 : -1) * -cash(t) * HALF;
+    }
+    return Math.round(a * 100) / 100 || 0;
+  }
+  function fiscal(parts, year) {
+    const all = {}, names = {}, divs = {}; let custody = 0;
+    for (const { doc, k, s } of parts) { for (const a of Object.values(doc.assets)) names[a.id] = a; for (const t of live(doc.tx)) { if (t.asset) (all[t.asset] ||= []).push({ ...t, _k: k, _s: s }); if (t.type === 'fee' && t.date.startsWith(year)) custody += t.amount * k; } }
+    const sales = [];
+    for (const id in all) {
+      const r = run(all[id]);
+      for (const x of r.sales) if (x.date.startsWith(year)) {
+        const used = new Set(x.from.map(f => f.id));
+        const near = x.gain < 0 && all[id].some(t => t.type === 'buy' && t.date >= addMonths(x.date, -2) && t.date <= addMonths(x.date, 2) && (t.date > x.date || !used.has(t.id) || r.lots.some(l => l.id === t.id)));
+        sales.push({ a: names[id], ...x, near });
+      }
+      for (const t of all[id]) if (t.type === 'div' && t.date.startsWith(year)) { const d = divs[id] ||= { a: names[id], gross: 0, whO: 0, whE: 0 }; const f = (t.fx || 1) * t._k; d.gross += t.gross * f; d.whO += (t.whO || 0) * f; d.whE += (t.whE || 0) * t._k; }
+    }
+    return { sales: sales.sort((a, b) => a.date < b.date ? -1 : 1), divs: Object.values(divs), custody };
+  }
+  function rebalance(rows, extra) { // rows: {id, value, t, px}
+    const T = rows.reduce((a, r) => a + r.t, 0); if (!T) return []; const tot = rows.reduce((a, r) => a + r.value, 0) + extra;
+    const d = rows.map(r => ({ ...r, w: r.t / T, diff: r.t / T * tot - r.value })), need = d.reduce((a, r) => a + Math.max(0, r.diff), 0);
+    return d.map(r => ({ ...r, buy: need > 0 ? Math.min(extra, need) * Math.max(0, r.diff) / need : 0 }));
+  }
+  // objetivo de valor: aportación mensual necesaria y meses hasta llegar
+  const monthly = (v, target, n, r) => { const i = Math.pow(1 + r, 1 / 12) - 1; if (n <= 0) return null; const fv = v * Math.pow(1 + i, n); if (fv >= target) return 0; return i ? (target - fv) * i / (Math.pow(1 + i, n) - 1) : (target - v) / n; };
+  const monthsTo = (v, target, c, r) => { const i = Math.pow(1 + r, 1 / 12) - 1; let n = 0; while (v < target && n < 1200) { v = v * (1 + i) + c; n++; } return n >= 1200 ? null : n; };
+  function contrib(parts, prefix) { return parts.reduce((a, { doc, k }) => a + live(doc.tx).reduce((x, t) => x + (t.date.startsWith(prefix) ? (t.type === 'buy' ? amt(t) : t.type === 'sell' ? -amt(t) : 0) * k : 0), 0), 0); }
+
+  // ---- combinación de copias ----
+  const canon = x => Array.isArray(x) ? '[' + x.map(canon).join(',') + ']' : x && typeof x === 'object' ? '{' + Object.keys(x).sort().filter(k => x[k] !== undefined).map(k => JSON.stringify(k) + ':' + canon(x[k])).join(',') + '}' : JSON.stringify(x);
+  const newer = (a, b) => !a ? b : !b ? a : (a.u || 0) !== (b.u || 0) ? ((a.u || 0) > (b.u || 0) ? a : b) : (canon(a) >= canon(b) ? a : b);
+  function merge(x, y) {
+    const o = newDoc();
+    for (const k of ['assets', 'tx', 'goals', 'meta']) for (const id of new Set([...Object.keys(x[k] || {}), ...Object.keys(y[k] || {})])) o[k][id] = newer(x[k]?.[id], y[k]?.[id]);
+    for (const id of new Set([...Object.keys(x.prices || {}), ...Object.keys(y.prices || {})])) { const a = x.prices?.[id], b = y.prices?.[id]; o.prices[id] = a && b ? joinPrices(...((a.at || 0) >= (b.at || 0) ? [b, a] : [a, b])) : a || b; }
+    return o;
+  }
+  const joinPrices = (old, neu) => { const m = new Map(old.d); for (const [d, p] of neu.d) m.set(d, p); return { ...old, ...neu, d: [...m].sort((a, b) => a[0] < b[0] ? -1 : 1) }; };
+  // pasado un año y pico, un cierre por semana basta
+  const prune = (arr, today) => { const lim = addDays(today, -400); const wk = d => Math.floor(Date.parse(d + 'T12:00Z') / 6048e5); return arr.filter((x, i) => x[0] >= lim || !arr[i + 1] || wk(arr[i + 1][0]) !== wk(x[0])); };
+
+  const num = (s, es) => {
+    if (typeof s === 'number') return s; s = String(s ?? '').replace(/[^\d.,\-]/g, ''); if (!/\d/.test(s)) return NaN;
+    const c = s.lastIndexOf(','), p = s.lastIndexOf('.');
+    if (c >= 0 && p >= 0) s = c > p ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+    else if (c >= 0) s = (s.match(/,/g).length > 1) ? s.replace(/,/g, '') : s.replace(',', '.');
+    else if (p >= 0 && (s.match(/\./g).length > 1 || (es && /\.\d{3}$/.test(s)))) s = s.replace(/\./g, '');
+    return parseFloat(s);
+  };
+  return { HALF, live, newDoc, sortTx, addDays, addMonths, days, at, amt, cash, run, group, fxAt, baseCur, priceSeries, portfolio, totals, flows, xirr, series, twr, benchSeries, divForecast, balance, fiscal, rebalance, monthly, monthsTo, contrib, canon, merge, joinPrices, prune, num };
+})();
+// ---------- Datos, sincronización y precios ----------
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const LS = 'cartera2.';
+const store = { get(k, d) { try { const v = localStorage.getItem(LS + k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); return true; } catch { toast('No se ha podido guardar en este aparato. Exporta una copia desde Ajustes.'); return false; } }, del(k) { try { localStorage.removeItem(LS + k); } catch {} } };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+const MK = { MC: ['Madrid', 'EUR'], US: ['EE. UU.', 'USD'], XETRA: ['Alemania (Xetra)', 'EUR'], PA: ['París', 'EUR'], AS: ['Ámsterdam', 'EUR'], BR: ['Bruselas', 'EUR'], LS: ['Lisboa', 'EUR'], LSE: ['Londres', 'GBX'], SW: ['Suiza', 'CHF'], CO: ['Copenhague', 'DKK'], ST: ['Estocolmo', 'SEK'], OL: ['Oslo', 'NOK'], HE: ['Helsinki', 'EUR'], OT: ['Otro / precio a mano', 'EUR'] };
+const CUR = ['EUR', 'USD', 'GBP', 'GBX', 'CHF', 'DKK', 'SEK', 'NOK', 'CAD', 'AUD', 'JPY', 'HKD'];
+const TYPES = { buy: 'Compra', sell: 'Venta', div: 'Dividendo', split: 'Split', scrip: 'Acciones liberadas', fee: 'Comisión de custodia', settle: 'Ajuste entre hermanos' };
+const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+
+const S = { cfg: store.get('cfg', null), com: store.get('com', E.newDoc()), ind: store.get('ind', E.newDoc()), fx: store.get('fx', {}), fx0: store.get('fx0', {}), ...store.get('ui', { scope: 'mine', half: false, hide: false, range: '1A', sort: 'value' }), view: 'resumen', closed: false, demo: false, sync: '', prog: '' };
+const saveUi = () => store.set('ui', { scope: S.scope, half: S.half, hide: S.hide, range: S.range, sort: S.sort });
+const env = () => ({ fx: S.fx });
+const me = () => S.cfg?.me || 'a', other = () => me() === 'a' ? 'b' : 'a';
+const people = () => S.com.meta.people?.v || { a: 'Yo', b: 'Mi hermano' };
+const nm = k => people()[k];
+const docOf = s => s === 'com' ? S.com : S.ind;
+const partsOf = (scope, half = S.half) => scope === 'mine' ? [{ doc: S.ind, k: 1, s: 'ind' }, { doc: S.com, k: E.HALF, s: 'com' }] : scope === 'ind' ? [{ doc: S.ind, k: 1, s: 'ind' }] : [{ doc: S.com, k: half ? E.HALF : 1, s: 'com' }];
+const meta = (s, k, d) => docOf(s).meta[k]?.v ?? d;
+
+function persist(which) { if (S.demo) return; store.set(which, docOf(which)); schedulePush(); }
+const KIND = { tx: 'tx', assets: 'assets', goals: 'goals' };
+function put(s, kind, o) { const prev = docOf(s)[kind][o.id]; docOf(s)[kind][o.id] = { ...o, u: Math.max(Date.now(), (prev?.u || 0) + 1), by: me() }; persist(s); }
+function setMeta(s, k, v) { const p = docOf(s).meta[k]; docOf(s).meta[k] = { v, u: Math.max(Date.now(), (p?.u || 0) + 1), by: me() }; persist(s); }
+function remove(s, kind, id, msg) {
+  const old = docOf(s)[kind][id]; put(s, kind, { ...old, del: 1 }); render();
+  toast(msg, 'Deshacer', () => { const o = { ...old }; delete o.del; put(s, kind, o); render(); });
+}
+
+// ---- cifrado de la parte individual ----
+const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 32768) s += String.fromCharCode(...u8.subarray(i, i + 32768)); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0));
+const te = new TextEncoder(), td = new TextDecoder();
+const kcache = {};
+async function keyFor(pass, salt) { const id = pass + b64(salt); return kcache[id] ||= await crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' }, await crypto.subtle.importKey('raw', te.encode(pass), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
+async function seal(o, pass, salt) { salt ||= crypto.getRandomValues(new Uint8Array(16)); const iv = crypto.getRandomValues(new Uint8Array(12)); return JSON.stringify({ cifrado: 'AES-GCM', salt: b64(salt), iv: b64(iv), data: b64(new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await keyFor(pass, salt), te.encode(JSON.stringify(o))))) }); }
+async function unseal(txt, pass) { const o = JSON.parse(txt), salt = unb64(o.salt); let p; try { p = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(o.iv) }, await keyFor(pass, salt), unb64(o.data)); } catch { throw new Error('La contraseña de la parte individual no es correcta.'); } return { doc: JSON.parse(td.decode(p)), salt }; }
+
+// ---- GitHub ----
+const GH = {
+  async req(c, path, opt = {}) {
+    let r; try { r = await fetch('https://api.github.com/repos/' + c.repo + path, { cache: 'no-store', ...opt, headers: { Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github+json', ...(opt.headers || {}) } }); } catch { throw new Error('Sin conexión con GitHub.'); }
+    if (r.status === 401) throw new Error('GitHub no acepta la clave: puede haber caducado.');
+    if (r.status === 403) throw new Error('La clave de GitHub no tiene permiso de escritura en ese repositorio, o se ha alcanzado el límite de peticiones.');
+    return r;
+  },
+  async check(c) { const r = await this.req(c, ''); if (r.status === 404) throw new Error('No encuentro el repositorio. Revisa el nombre (usuario/repositorio) y que la clave tenga acceso a él.'); if (!r.ok) throw new Error('GitHub responde con el error ' + r.status + '.'); const j = await r.json(); if (!j.private) throw new Error('Ese repositorio es público. Hazlo privado antes de guardar ahí tus datos.'); },
+  async get(c, f) { const r = await this.req(c, '/contents/' + f); if (r.status === 404) return null; if (!r.ok) throw new Error('GitHub responde con el error ' + r.status + '.'); let j = await r.json(); const sha = j.sha; if (!j.content && j.size) { const b = await this.req(c, '/git/blobs/' + sha); if (!b.ok) throw new Error('No se ha podido leer ' + f + '.'); j = await b.json(); } return { sha, text: td.decode(unb64(j.content || '')) }; },
+  async put(c, f, text, sha) { const r = await this.req(c, '/contents/' + f, { method: 'PUT', body: JSON.stringify({ message: 'Actualizar ' + f, content: b64(te.encode(text)), ...(sha ? { sha } : {}) }) }); if (r.status === 409 || r.status === 422) return false; if (!r.ok) throw new Error('GitHub no ha guardado los datos (error ' + r.status + ').'); return true; }
+};
+const indFile = () => 'personal-' + me() + '.json';
+async function syncDoc(which) {
+  const c = S.cfg, f = which === 'com' ? 'comun.json' : indFile();
+  for (let i = 0; i < 4; i++) {
+    const r = await GH.get(c, f); let remote = null, salt;
+    if (r) { if (which === 'com') remote = JSON.parse(r.text); else { const o = await unseal(r.text, c.pass); remote = o.doc; salt = o.salt; } }
+    const m = remote ? E.merge(docOf(which), remote) : docOf(which);
+    const changed = E.canon(m) !== E.canon(docOf(which));
+    if (which === 'com') S.com = m; else S.ind = m; store.set(which, m);
+    if (remote && E.canon(m) === E.canon(remote)) return changed;
+    if (await GH.put(c, f, which === 'com' ? JSON.stringify(m) : await seal(m, c.pass, salt), r?.sha)) return changed;
+    await new Promise(z => setTimeout(z, 300 * (i + 1)));
+  }
+  throw new Error('Hay otro guardado en marcha. Se volverá a intentar.');
+}
+let pushT, syncing = null, again = false;
+function schedulePush() { if (S.cfg?.mode !== 'gh' || S.demo) return; S.sync = 'Cambios por guardar'; paintSync(); clearTimeout(pushT); pushT = setTimeout(sync, 1500); }
+async function sync() {
+  if (S.cfg?.mode !== 'gh' || S.demo) return; if (syncing) { again = true; return syncing; }
+  S.sync = 'Sincronizando…'; paintSync();
+  syncing = (async () => { try { const a = await syncDoc('com'), b = await syncDoc('ind'); S.sync = 'Guardado ' + new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }); S.syncErr = ''; if ((a || b) && !dlgOpen()) render(); } catch (e) { S.sync = 'Sin sincronizar'; S.syncErr = e.message; if (!dlgOpen()) render(); } })();
+  await syncing; syncing = null; paintSync(); if (again) { again = false; schedulePush(); }
+}
+
+// ---- divisas y precios ----
+async function loadFx(cur, from) {
+  cur = E.baseCur(cur); if (!cur || cur === 'EUR') return; const a = S.fx[cur] || [], t = today();
+  const need = !a.length || from < (S.fx0?.[cur] || a[0][0]) ? from : a.at(-1)[0];
+  if (a.length && need !== from && (E.days(a.at(-1)[0], t) < 1 || store.get('fxAt.' + cur, '') === t)) return;
+  const r = await fetch(`https://api.frankfurter.dev/v1/${need}..?base=${cur}&symbols=EUR`); if (!r.ok) throw new Error('divisas'); const j = await r.json();
+  const m = new Map(a); for (const d in j.rates) m.set(d, j.rates[d].EUR);
+  S.fx[cur] = [...m].sort((x, y) => x[0] < y[0] ? -1 : 1); (S.fx0 ||= {})[cur] = [need, S.fx0?.[cur] || need].sort()[0]; store.set('fx', S.fx); store.set('fx0', S.fx0); store.set('fxAt.' + cur, t);
+}
+// tipo de cambio de un día concreto
+async function fxDay(cur, d) { if (cur === 'EUR') return 1; await loadFx(cur, E.addDays(d, -7)); return E.fxAt(env(), cur, d); }
+const keys = () => S.ind.meta.keys?.v || {};
+const lastSession = () => { let d = E.addDays(today(), -1); while ([0, 6].includes(new Date(d + 'T12:00Z').getUTCDay())) d = E.addDays(d, -1); return d; };
+function quota(n = 0) { const k = today(), q = store.get('quota', {}); const c = (q.d === k ? q.n : 0) + n; if (n) store.set('quota', { d: k, n: c }); return c; }
+const SRC = {
+  async eod(id, from) { let r; try { r = await fetch(`https://eodhd.com/api/eod/${encodeURIComponent(id)}?from=${from}&period=d&fmt=json&api_token=${encodeURIComponent(keys().eod)}`); } catch { throw new Error('No hay conexión con EODHD, o su servidor no permite la consulta desde el navegador.'); } quota(1); if ([401, 403].includes(r.status)) throw new Error('EODHD rechaza la clave o tu plan no incluye ese valor.'); if ([402, 429].includes(r.status)) { const e = new Error('Has gastado las consultas de hoy en EODHD.'); e.stop = 1; throw e; } if (r.status === 404) throw new Error('EODHD no encuentra ' + id + '.'); if (!r.ok) throw new Error('EODHD responde con el error ' + r.status + '.'); const j = await r.json(); if (!Array.isArray(j)) throw new Error('Respuesta inesperada de EODHD.'); return j.filter(x => x.close > 0).map(x => [x.date, +x.close]); },
+  async td(id, from) { const sym = id.replace(/\.US$/, '').replace('-', '.'); let r; try { r = await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(sym)}&interval=1day&outputsize=400&start_date=${from}&adjust=none&apikey=${encodeURIComponent(keys().td)}`); } catch { throw new Error('No hay conexión con Twelve Data.'); } const j = await r.json(); if (j.status === 'error') { const e = new Error(j.code === 429 ? 'Has llegado al límite de Twelve Data.' : j.code === 401 ? 'Twelve Data rechaza la clave.' : 'Twelve Data no da datos de ' + sym + '.'); if (j.code === 429) e.stop = 1; throw e; } return (j.values || []).map(v => [v.datetime.slice(0, 10), +v.close]).reverse(); }
+};
+function priceTargets() {
+  const m = {}; const add = (s, a) => { if (!a || a.noapi) return; (m[a.id] ||= { a, docs: new Set() }).docs.add(s); };
+  for (const s of ['ind', 'com']) { const g = E.group(E.live(docOf(s).tx)); for (const a of E.live(docOf(s).assets)) if (!g[a.id] || E.run(g[a.id]).q > 1e-9) add(s, a); }
+  const b = meta('ind', 'bench'); if (b) add('ind', { id: b.id, cur: b.cur });
+  return Object.values(m).filter(x => !x.a.id.endsWith('.OT'));
+}
+let fetching = false;
+async function refreshPrices(force) {
+  if (S.demo || fetching) return; fetching = true; const ls = lastSession(), errs = []; let n = 0, tdN = 0; const k = keys();
+  const list = priceTargets().map(x => { const p = [...x.docs].map(s => docOf(s).prices[x.a.id]).filter(Boolean).sort((a, b) => (b.at || 0) - (a.at || 0))[0]; const api = p?.d.filter(z => z); return { ...x, p, last: api?.at(-1)?.[0] || '' }; }).filter(x => force ? Date.now() - (x.p?.at || 0) > 6e4 : x.last < ls && Date.now() - (x.p?.at || 0) > 36e5 * 4).sort((a, b) => a.last < b.last ? -1 : 1);
+  for (const c of new Set([...E.live(S.ind.assets), ...E.live(S.com.assets), meta('ind', 'bench') || {}].map(a => E.baseCur(a.cur)).filter(c => c && c !== 'EUR'))) { const ds = [...E.live(S.ind.tx), ...E.live(S.com.tx)].map(t => t.date).sort(); try { await loadFx(c, [ds[0] || today(), E.addDays(today(), -370)].sort()[0]); } catch { errs.push('No se ha podido actualizar el cambio ' + c + '/EUR.'); } }
+  let stop = {};
+  for (const x of list) {
+    const src = x.a.id.endsWith('.US') && k.td ? 'td' : k.eod ? 'eod' : null; if (!src || stop[src]) continue;
+    if (src === 'td' && tdN && tdN % 8 === 0) { S.prog = `Precios ${n}/${list.length} · espera de un minuto por el límite gratuito`; paintSync(); await new Promise(r => setTimeout(r, 61e3)); }
+    S.prog = `Precios ${++n}/${list.length}`; paintSync();
+    try {
+      const full = !x.p || x.p.d.length < 5; const d = await SRC[src](x.a.id, full ? E.addDays(today(), -365) : x.last); if (src === 'td') tdN++;
+      if (!d.length && !x.p) throw new Error('Sin precios para ' + x.a.id + '.');
+      for (const s of x.docs) { const o = docOf(s).prices[x.a.id] || { d: [] }; const j = E.joinPrices(o, { d, at: Date.now(), src }); j.d = E.prune(j.d, today()); docOf(s).prices[x.a.id] = j; }
+    } catch (e) { errs.push(x.a.id + ': ' + e.message); if (e.stop) stop[src] = 1; }
+  }
+  fetching = false; S.prog = ''; S.priceErr = errs; if (list.length) { persist('ind'); persist('com'); } if (!dlgOpen()) render();
+  if (force) toast(errs.length ? errs[0] : !k.eod && !k.td ? 'Añade una clave de precios en Ajustes.' : 'Precios al día.');
+}
+function manualPrice(s, id, p) { for (const z of ['ind', 'com']) if (z === s || docOf(z).assets[id] && !docOf(z).assets[id].del) { const o = docOf(z).prices[id] || { d: [] }; docOf(z).prices[id] = E.joinPrices(o, { d: [[today(), p]], at: o.at || 0, src: 'mano' }); persist(z); } }
+
+// ---- datos de ejemplo (empresas inventadas) ----
+function demo() {
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647; const T = today(), c = E.newDoc(), i = E.newDoc();
+  const gen = (p0, p1, v) => { const d = []; let w = 0; for (let n = 365; n >= 1; n--) { const day = E.addDays(T, -n); if ([0, 6].includes(new Date(day + 'T12:00Z').getUTCDay())) continue; w = w * .97 + (rnd() - .5) * v; d.push([day, +((p0 + (p1 - p0) * (365 - n) / 364) * (1 + w)).toFixed(2)]); } return { d, at: Date.now(), src: 'demo' }; };
+  const A = [['LUMA.MC', 'Luma Energía', 'EUR', 'Energía', 'España', 11, 13.6, .03, .5, [1, 7]], ['FARO.MC', 'Banco Faro', 'EUR', 'Finanzas', 'España', 4.1, 5.9, .04, .22, [5, 11]], ['NIMB.US', 'Nimbus Cloud', 'USD', 'Tecnología', 'EE. UU.', 150, 192, .05, 1, [2, 5, 8, 11]], ['ORBT.US', 'Orbit Semis', 'USD', 'Tecnología', 'EE. UU.', 88, 79, .07, 0, []], ['ALDE.PA', 'Aldente Foods', 'EUR', 'Consumo', 'Francia', 61, 66, .03, 1.8, [6]], ['VELO.XETRA', 'Velo Motoren', 'EUR', 'Industria', 'Alemania', 95, 84, .04, 3.2, [5]]];
+  const PR = {}; A.forEach(a => PR[a[0]] = gen(a[5], a[6], a[7]));
+  const mk = (doc, id) => { const a = A.find(x => x[0] === id); doc.assets[id] = { id, name: a[1], cur: a[2], sector: a[3], country: a[4], divYear: a[8], divMonths: a[9], u: 1 }; doc.prices[id] = PR[id]; };
+  let n = 0; const tx = (doc, o) => { const id = 'd' + n++; const back = o.ago; delete o.ago; const d = E.addDays(T, -back), a = o.asset && doc.assets[o.asset]; const px = o.asset && PR[o.asset].d; const p = o.price ?? (px ? px[Math.max(0, E.at(px, d))][1] : undefined); doc.tx[id] = { id, c: n, u: n, by: 'a', date: d, fee: ['buy', 'sell'].includes(o.type) ? 3 : 0, ...o, price: p, fx: a?.cur === 'USD' ? .9 : 1 }; };
+  ['LUMA.MC', 'FARO.MC', 'ALDE.PA', 'NIMB.US'].forEach(x => mk(c, x)); ['NIMB.US', 'ORBT.US', 'VELO.XETRA', 'FARO.MC'].forEach(x => mk(i, x));
+  [[540, 'LUMA.MC', 200, 10.4, 'h'], [330, 'FARO.MC', 600, , 'a'], [250, 'ALDE.PA', 40, , 'h'], [160, 'NIMB.US', 12, , 'b'], [45, 'LUMA.MC', 80, , 'h']].forEach(([ago, asset, qty, price, paidBy]) => tx(c, { ago, asset, type: 'buy', qty, ...(price ? { price } : {}), paidBy }));
+  [[470, 'NIMB.US', 15, 138], [300, 'ORBT.US', 25], [210, 'VELO.XETRA', 20], [120, 'FARO.MC', 300], [70, 'NIMB.US', 5], [12, 'ORBT.US', 10]].forEach(([ago, asset, qty, price]) => tx(i, { ago, asset, type: 'buy', qty, ...(price ? { price } : {}) }));
+  tx(i, { ago: 30, asset: 'VELO.XETRA', type: 'sell', qty: 8 });
+  [[c, 200, 'LUMA.MC', 50], [c, 110, 'FARO.MC', 66], [c, 20, 'LUMA.MC', 70], [i, 95, 'NIMB.US', 5], [i, 60, 'FARO.MC', 33]].forEach(([d, ago, asset, gross]) => tx(d, { ago, asset, type: 'div', gross, whO: asset.endsWith('US') ? gross * .15 : 0, whE: +(gross * .19).toFixed(2), paidBy: 'h' }));
+  const g = (d, o) => { const id = 'g' + n++; d.goals[id] = { id, u: n, ...o }; }, Y = +T.slice(0, 4);
+  g(i, { type: 'value', scope: 'mine', target: 25000, date: (Y + 4) + '-12-31', ret: 5 }); g(i, { type: 'div', scope: 'mine', target: 500 }); g(i, { type: 'contrib', scope: 'mine', per: 'm', target: 300 }); g(i, { type: 'weight', scope: 'mine', asset: 'NIMB.US', max: 30 }); g(c, { type: 'price', scope: 'com', asset: 'ALDE.PA', dir: 'sell', price: 75 });
+  c.meta.people = { v: { a: 'Tú', b: 'Tu hermano' }, u: 1 }; i.meta.targets = { v: { mine: { 'NIMB.US': 30, 'LUMA.MC': 20, 'FARO.MC': 25, 'ORBT.US': 15, 'ALDE.PA': 10 } }, u: 1 };
+  i.meta.bench = { v: { id: 'INDI.XETRA', cur: 'EUR', name: 'Índice de ejemplo' }, u: 1 }; i.prices['INDI.XETRA'] = gen(100, 112, .015);
+  S.com = c; S.ind = i; S.fx = { USD: [[E.addDays(T, -700), .92], [E.addDays(T, -200), .9], [E.addDays(T, -1), .88]] }; S.demo = true;
+}
+// ---------- Interfaz ----------
+const nf = (d = 2, m = d) => new Intl.NumberFormat('es-ES', { minimumFractionDigits: m, maximumFractionDigits: d, useGrouping: 'always' });
+const N = { e2: nf(2), e0: nf(0), q: nf(6, 0), p: nf(1), px: nf(4, 2) };
+const HID = '•••';
+const eur = (v, d = 2) => S.hide ? HID + '\u00a0€' : (d ? N.e2 : N.e0).format(v || 0) + '\u00a0€';
+const sg = (v, d = 2) => S.hide ? HID + '\u00a0€' : (v > 0.004 ? '+' : '') + (d ? N.e2 : N.e0).format(Math.abs(v) < .005 ? 0 : v) + '\u00a0€';
+const pc = v => v == null || !isFinite(v) ? '–' : (v > 0.0004 ? '+' : '') + N.p.format(v * 100) + '\u00a0%';
+const pct = v => N.p.format(v * 100) + '\u00a0%';
+const qt = v => S.hide ? HID : N.q.format(v);
+const cls = v => v > 0.004 ? 'up' : v < -0.004 ? 'down' : '';
+const px = (v, c) => (Math.abs(v) >= 10 ? N.e2 : N.px).format(v) + '\u00a0' + (c === 'EUR' ? '€' : c);
+const fd = d => d ? `${+d.slice(8)} ${MES[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}` : '–';
+const fm = m => `${MES[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}`;
+const inp = v => v == null || v === '' ? '' : String(+(+v).toFixed(8)).replace('.', ',');
+const tick = id => id.replace(/\.[A-Z]+$/, '');
+const aName = (s, id) => docOf(s).assets[id]?.name || tick(id);
+const SCN = () => ({ mine: 'Todo lo mío', ind: 'Individual', com: 'Común' });
+const VIEWS = { resumen: 'Resumen', cartera: 'Cartera', movs: 'Movimientos', objetivos: 'Objetivos', divs: 'Dividendos', analisis: 'Reparto', hermano: 'Cuentas entre hermanos', fiscal: 'Fiscal', ajustes: 'Ajustes' };
+const dlgOpen = () => !!$('dialog[open]');
+
+let toastT;
+function toast(msg, act, fn) { const t = $('#toast'); t.innerHTML = `<div class="toast" role="status"><span>${esc(msg)}</span>${act ? `<button>${esc(act)}</button>` : ''}</div>`; if (act) $('button', t).onclick = () => { t.innerHTML = ''; fn(); }; clearTimeout(toastT); toastT = setTimeout(() => t.innerHTML = '', act ? 7000 : 4500); }
+function dialog(html, wide) { closeDlg(); const d = document.createElement('dialog'); if (wide) d.className = 'wide'; d.innerHTML = html; document.body.append(d); d.addEventListener('close', () => d.remove()); d.showModal(); return d; }
+const closeDlg = () => $$('dialog').forEach(d => { d.close(); d.remove(); });
+function paintSync() { $$('.sync').forEach(x => x.textContent = S.demo ? 'Datos de ejemplo' : S.prog || S.sync || (S.cfg?.mode === 'gh' ? '' : 'Guardado en este aparato')); }
+
+const ctx = () => { const parts = partsOf(S.scope), T = today(), pos = E.portfolio(parts, env(), T); return { parts, T, pos, z: E.totals(pos, parts) }; };
+// junta un valor que está en las dos zonas
+function joined(pos) {
+  const m = {}; for (const p of pos) { const o = m[p.a.id] ||= { id: p.a.id, a: p.a, ps: [], q: 0, value: 0, cost: 0, loc: 0, unreal: 0, realized: 0, divNet: 0, dayChg: 0, curGain: 0, total: 0 }; o.ps.push(p); for (const k of ['q', 'value', 'cost', 'loc', 'unreal', 'realized', 'divNet', 'dayChg', 'curGain', 'total']) o[k] += p[k]; if (!o.pdate || p.pdate > o.pdate) { o.price = p.price; o.pdate = p.pdate; o.fromTx = p.fromTx; o.dayPct = p.dayPct; } o.a = { ...p.a, ...Object.fromEntries(Object.entries(o.a).filter(([, v]) => v != null && v !== '' && !(Array.isArray(v) && !v.length))) }; }
+  return Object.values(m);
+}
+function render() {
+  if (!S.cfg && !S.demo) return welcome();
+  const nav = Object.entries(VIEWS).map(([k, v]) => `<button class="nv" data-act="go" data-v="${k}" ${S.view === k ? 'aria-current="page"' : ''}>${v}</button>`).join('');
+  const more = !['resumen', 'cartera', 'movs', 'objetivos'].includes(S.view);
+  const y = scrollY, same = $('#app').dataset.v === S.view;
+  $('#app').innerHTML = `<div class="app"><nav class="side" aria-label="Secciones"><b>Cartera a medias</b>${nav}<div class="sync"></div></nav>
+  <main><div class="top"><h1>${VIEWS[S.view]}</h1><button class="btn q sm" data-act="hide" aria-pressed="${S.hide}">${S.hide ? 'Mostrar' : 'Ocultar'}<span class="desk">\u00a0importes</span></button><button class="btn p" data-act="tx">Añadir</button></div>
+  ${S.demo ? `<div class="note"><span>Son datos y empresas inventados, para que veas cómo funciona.</span><button class="btn sm" data-act="exitdemo">Empezar con los míos</button></div>` : ''}
+  ${S.syncErr ? `<div class="note" role="alert"><span>${esc(S.syncErr)} Tus cambios siguen guardados en este aparato.</span><button class="btn sm" data-act="sync">Reintentar</button></div>` : ''}
+  ${['hermano', 'ajustes', 'fiscal'].includes(S.view) ? '' : scopeBar()}${V[S.view]()}</main></div>
+  <nav class="tabs" aria-label="Secciones">${['resumen', 'cartera', 'movs', 'objetivos'].map(k => `<button data-act="go" data-v="${k}" ${S.view === k ? 'aria-current="page"' : ''}>${VIEWS[k]}</button>`).join('')}<button data-act="more" ${more ? 'aria-current="page"' : ''}>Más</button></nav>`;
+  $('#app').dataset.v = S.view; paintSync(); wireCharts(); scrollTo(0, same ? y : 0);
+}
+const seg = (name, opts, val, sm) => `<div class="seg ${sm ? 'sm' : ''}" role="group">${Object.entries(opts).map(([k, v]) => `<button data-act="${name}" data-v="${k}" aria-pressed="${k === val}">${v}</button>`).join('')}</div>`;
+const scopeBar = () => `<div class="scope">${seg('scope', SCN(), S.scope)}${S.scope === 'com' ? `<label class="chk"><input type="checkbox" data-ch="half" ${S.half ? 'checked' : ''}>Ver solo mi mitad</label>` : ''}</div>`;
+const empty = (t, b = 'Añadir el primer movimiento', a = 'tx') => `<div class="card empty"><p>${t}</p><button class="btn p" data-act="${a}">${b}</button></div>`;
+const hasTx = parts => parts.some(p => E.live(p.doc.tx).length);
+
+// ---- gráficos ----
+const charts = []; 
+const nice = (lo, hi, n = 4) => { const s = (hi - lo) / n || 1, m = Math.pow(10, Math.floor(Math.log10(s))), st = [1, 2, 2.5, 5, 10].find(x => x * m >= s) * m; const o = []; for (let v = Math.floor(lo / st) * st; v < hi + st * .999; v += st) o.push(+v.toFixed(8)); return o; };
+const axf = (v, max) => S.hide ? '' : max >= 10000 && v ? N.q.format(+(v / 1000).toFixed(1)) + 'K' : nf(max < 10 ? 2 : 0).format(v);
+function lineChart(pts, sers, unit = '€') { // sers:{k,name,color,dash,area}
+  const narrow = innerWidth < 820, W = narrow ? 380 : 800, H = narrow ? 210 : 260, L = 46, R = 8, Tp = 10, B = 26, vals = pts.flatMap(p => sers.map(s => p[s.k])).filter(v => v != null), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * .05;
+  const tk = nice(Math.max(0, lo - pad), hi + pad || 1), y0 = tk[0], y1 = tk.at(-1), X = i => L + (W - L - R) * i / Math.max(1, pts.length - 1), Y = v => Tp + (H - Tp - B) * (1 - (v - y0) / (y1 - y0 || 1));
+  const path = k => { let o = '', on = false; pts.forEach((p, i) => { if (p[k] == null) { on = false; return; } o += (on ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p[k]).toFixed(1); on = true; }); return o; };
+  const id = charts.push({ pts, sers, X, Y, W, H, unit, Tp, B }) - 1, n = narrow ? 3 : 5, idx = [...new Set(Array.from({ length: n }, (_, i) => Math.round(i * (pts.length - 1) / (n - 1))))], long = E.days(pts[0].d, pts.at(-1).d) > 300;
+  return `<div class="chart" data-chart="${id}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${sers.map(s => s.name).join(', ')}, del ${fd(pts[0].d)} al ${fd(pts.at(-1).d)}">${tk.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${axf(v, y1)}</text>`).join('')}${idx.map((i, j) => `<text x="${X(i)}" y="${H - 6}" text-anchor="${j === 0 ? 'start' : j === idx.length - 1 ? 'end' : 'middle'}">${long ? fm(pts[i].d) : +pts[i].d.slice(8) + ' ' + MES[+pts[i].d.slice(5, 7) - 1]}</text>`).join('')}
+  ${sers.filter(s => s.area).map(s => { const f = pts.findIndex(p => p[s.k] != null); return f < 0 ? '' : `<path d="${path(s.k)}L${X(pts.length - 1)} ${Y(y0)}L${X(f)} ${Y(y0)}Z" fill="var(--wash)"/>`; }).join('')}${sers.map(s => `<path d="${path(s.k)}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`).join('')}<g class="cur" hidden></g></svg><div class="tip" hidden></div></div>`;
+}
+const legend = sers => sers.length < 2 ? '' : `<div class="key">${sers.map(s => `<span><i class="l" style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>`;
+function barChart(rows, sers) { // rows:{l, full, vals:[..]}
+  const narrow = innerWidth < 820, W = narrow ? 380 : 470, H = 190, L = 46, Tp = 10, B = 26, mx = Math.max(1, ...rows.map(r => r.vals.reduce((a, b) => a + b, 0))), tk = nice(0, mx, 3), y1 = tk.at(-1), Y = v => Tp + (H - Tp - B) * (1 - v / y1), bw = (W - L) / rows.length, w = Math.min(24, bw * .62);
+  const id = charts.push({ rows, sers, bar: 1, W, L, bw }) - 1;
+  const rr = (x, y, h, top) => top && h > 4 ? `M${x} ${y + h}V${y + 4}q0 -4 4 -4h${w - 8}q4 0 4 4V${y + h}Z` : `M${x} ${y + h}V${y}h${w}v${h}Z`;
+  return `<div class="chart" data-chart="${id}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${sers.map(s => s.name).join(', ')} por mes">${tk.map(v => `<line x1="${L}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${axf(v, y1)}</text>`).join('')}${rows.map((r, i) => { const x = L + bw * i + (bw - w) / 2; let acc = 0; return r.vals.map((v, j) => { if (v <= 0) return ''; const y = Y(acc + v), h = Math.max(1, Y(acc) - y - (acc ? 2 : 0)); acc += v; return `<path d="${rr(x, y, h, r.vals.slice(j + 1).every(z => z <= 0))}" fill="${sers[j].color}"/>`; }).join('') + (narrow && i % 2 ? '' : `<text x="${x + w / 2}" y="${H - 6}" text-anchor="middle">${r.l}</text>`); }).join('')}</svg><div class="tip" hidden></div></div>`;
+}
+function wireCharts() {
+  $$('.chart').forEach(el => {
+    const c = charts[el.dataset.chart], svg = $('svg', el), tip = $('.tip', el); if (!c) return;
+    const mv = e => {
+      const b = svg.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * c.W; let html, cx;
+      if (c.bar) { const i = Math.floor((x - c.L) / c.bw); if (i < 0 || i >= c.rows.length) return out(); const r = c.rows[i]; cx = c.L + c.bw * (i + .5); html = `<b>${r.full}</b>` + c.sers.map((s, j) => `<div>${s.name}: ${eur(r.vals[j])}</div>`).join(''); }
+      else { const x0 = c.X(0), i = Math.max(0, Math.min(c.pts.length - 1, Math.round((x - x0) / (c.X(1) - x0 || 1)))), p = c.pts[i]; cx = c.X(i); $('.cur', svg).removeAttribute('hidden'); $('.cur', svg).innerHTML = `<line x1="${cx}" x2="${cx}" y1="${c.Tp}" y2="${c.H - c.B}" stroke="var(--ink2)" stroke-width="1"/>` + c.sers.filter(s => p[s.k] != null).map(s => `<circle cx="${cx}" cy="${c.Y(p[s.k])}" r="4.5" fill="${s.color}" stroke="var(--sf)" stroke-width="2"/>`).join(''); html = `<b>${fd(p.d)}</b>` + c.sers.filter(s => p[s.k] != null).map(s => `<div>${s.name}: ${c.unit === '€' ? eur(p[s.k]) : px(p[s.k], c.unit)}</div>`).join(''); }
+      tip.innerHTML = html; tip.hidden = false; const l = cx / c.W * b.width; tip.style.left = Math.max(0, Math.min(b.width - tip.offsetWidth, l > b.width / 2 ? l - tip.offsetWidth - 12 : l + 12)) + 'px';
+    }, out = () => { tip.hidden = true; const g = $('.cur', svg); if (g) g.innerHTML = ''; };
+    svg.onpointermove = mv; svg.onpointerdown = mv; svg.onpointerleave = out;
+  });
+}
+const RANGES = { '1M': '1M', '6M': '6M', YTD: 'Este año', '1A': '1A', MAX: 'Todo' };
+function rangeFrom(parts) { const T = today(), first = parts.flatMap(p => E.live(p.doc.tx)).map(t => t.date).sort()[0] || T; const f = { '1M': E.addMonths(T, -1), '6M': E.addMonths(T, -6), YTD: (+T.slice(0, 4) - 1) + '-12-31', '1A': E.addMonths(T, -12), MAX: first }[S.range]; const r = f < first ? first : f; return r >= T ? E.addDays(T, -1) : r; }
+
+// ---- avisos ----
+function alerts(pos, T) {
+  const o = [], all = E.portfolio([...partsOf('ind'), ...partsOf('com', false)], env(), T);
+  for (const s of ['ind', 'com']) for (const g of E.live(docOf(s).goals)) {
+    const a = g.asset;
+    if (g.type === 'price') { const p = all.find(x => x.a.id === a); if (p?.price && (g.dir === 'sell' ? p.price >= g.price : p.price <= g.price)) o.push([`${aName(s, a)} está a ${px(p.price, p.a.cur)}: ha llegado a tu precio de ${g.dir === 'sell' ? 'venta' : 'compra'} (${px(g.price, p.a.cur)}).`, a]); }
+    if (g.type === 'weight') { const pp = E.portfolio(partsOf(g.scope, false), env(), T), V = pp.reduce((x, y) => x + y.value, 0), w = pp.filter(x => x.a.id === a).reduce((x, y) => x + y.value, 0) / (V || 1); if (w > g.max / 100) o.push([`${aName(s, a)} pesa un ${pct(w)}, por encima de tu máximo del ${N.q.format(g.max)} %.`, a]); }
+  }
+  for (const p of all) {
+    if (p.over) o.push([`${p.a.name || p.a.id}: hay más acciones vendidas que compradas. Falta alguna compra.`, p.a.id]);
+    if (p.q > 1e-9 && p.fromTx) o.push([`${p.a.name || p.a.id} no tiene cotización todavía: se usa el precio de tu última operación.`, p.a.id]);
+    else if (p.q > 1e-9 && E.days(p.pdate, T) > 7) o.push([`El último precio de ${p.a.name || p.a.id} es del ${fd(p.pdate)}.`, p.a.id]);
+  }
+  return [...new Map(o.map(x => [x[0], x])).values()];
+}
+
+const V = {
+  resumen() {
+    const { parts, T, pos, z } = ctx(); if (!hasTx(parts)) return empty(S.scope === 'com' ? 'Aún no hay movimientos en la parte común.' : 'Aún no hay movimientos aquí.');
+    charts.length = 0; const from = rangeFrom(parts), pts = E.series(parts, env(), from, T), b = meta('ind', 'bench'), bs = b ? E.benchSeries(parts, env(), pts, (S.ind.prices[b.id]?.d || []), b.cur) : null; if (bs) pts.forEach((p, i) => p.b = bs[i]);
+    const sers = [{ k: 'v', name: 'Valor', color: 'var(--s1)', area: 1 }, { k: 'c', name: 'Coste', color: 'var(--ink2)' }, ...(bs ? [{ k: 'b', name: esc(b.name || b.id) + ' con el mismo dinero', color: 'var(--s2)' }] : [])];
+    const x = E.xirr(E.flows(parts), z.value, T), tw = E.twr(parts, env(), from, T), vi = pos.filter(p => p.s === 'ind').reduce((a, p) => a + p.value, 0), vc = z.value - vi, al = alerts(pos, T), fc = E.divForecast(pos, T);
+    const hist = Math.min(...pos.filter(p => p.q > 0).map(p => Date.parse((p.a && docOf(p.s).prices[p.a.id]?.d[0]?.[0]) || T)));
+    return `<section class="hero"><div class="mut">Valor ${S.scope === 'com' ? S.half ? 'de mi mitad' : 'de la cartera común' : 'de la cartera'}</div><div class="big">${eur(z.value)}</div>
+    <div><span class="${cls(z.unreal)}">${sg(z.unreal)} (${pc(z.unreal / z.cost)})</span> <span class="mut">sobre un coste de ${eur(z.cost)}</span></div>
+    ${S.scope === 'mine' && z.value ? `<div class="split"><i class="c1" style="flex:${vi}"></i><i class="c2" style="flex:${vc}"></i></div><div class="key"><span><i class="c1"></i>Individual ${eur(vi)}</span><span><i class="c2"></i>Mi mitad de la común ${eur(vc)}</span></div>` : S.scope === 'com' && !S.half ? `<div class="mut s">La mitad de cada uno: ${eur(z.value / 2)}</div>` : ''}</section>
+    <div class="stats"><div><span>Última sesión</span><b class="${cls(z.day)}">${sg(z.day)}</b></div><div><span>Ganancia total</span><b class="${cls(z.total)}">${sg(z.total)}</b></div><div><span>Rentabilidad anual (TIR)</span><b class="${cls(x)}">${x == null ? '–' : pc(x)}</b></div><div><span>Dividendos próximos 12 meses</span><b>${eur(fc.total)}</b></div></div>
+    <section class="card"><header><h2>Evolución</h2>${seg('range', RANGES, S.range, 1)}</header>${lineChart(pts, sers)}${legend(sers)}
+    <p class="s mut" style="margin-top:10px">Rentabilidad del periodo sin contar el efecto de las aportaciones: <b class="${cls(tw)}">${pc(tw)}</b>.${hist > Date.parse(from) + 6048e5 ? ' Las fechas sin cotización guardada usan el precio de tus compras.' : ''}</p>
+    <details><summary>Ver como tabla</summary><div class="tw"><table><thead><tr><th>Fecha</th>${sers.map(s => `<th>${s.name}</th>`).join('')}</tr></thead><tbody>${pts.filter((_, i) => i % Math.ceil(pts.length / 12) === 0 || i === pts.length - 1).map(p => `<tr><td>${fd(p.d)}</td>${sers.map(s => `<td>${p[s.k] == null ? '–' : eur(p[s.k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details></section>
+    ${al.length ? `<section class="card"><header><h2>Avisos</h2></header><ul class="al">${al.slice(0, 8).map(a => `<li><span>${esc(a[0])}</span><button class="btn sm" data-act="asset" data-id="${esc(a[1])}">Ver</button></li>`).join('')}</ul></section>` : ''}
+    <section class="card"><header><h2>De dónde sale la ganancia</h2></header><table><tbody>${[['Acciones que tienes: precio', z.unreal - z.cur], ['Acciones que tienes: divisa', z.cur], ['Ventas cerradas', z.realized], ['Dividendos netos', z.divNet], ['Comisiones de custodia', -(z.unreal + z.realized + z.divNet - z.total)]].map(r => `<tr><td>${r[0]}</td><td class="${cls(r[1])}">${sg(r[1])}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="${cls(z.total)}"><b>${sg(z.total)}</b></td></tr></tbody></table><p class="s mut">Las comisiones de compra y venta (${eur(z.fees + (z.total - z.unreal - z.realized - z.divNet))}) ya están dentro del coste y de las ventas.</p></section>`;
+  },
+  cartera() {
+    const { parts, T, pos, z } = ctx(), rows = joined(pos), sf = { value: r => -r.value, unreal: r => -r.unreal, pct: r => -(r.cost ? r.unreal / r.cost : 0), day: r => -(r.dayPct || 0), name: r => (r.a.name || r.id).toLowerCase() }[S.sort] || (r => -r.value);
+    const ord = (a, b) => { const x = sf(a), y = sf(b); return x < y ? -1 : x > y ? 1 : 0; };
+    const open = rows.filter(r => r.q > 1e-9).sort(ord), watch = rows.filter(r => r.q <= 1e-9 && !r.ps.some(p => p.txs.length)), shut = rows.filter(r => r.q <= 1e-9 && r.ps.some(p => p.txs.length)).sort((a, b) => b.total - a.total);
+    if (!rows.length) return empty('Aquí saldrán tus acciones.');
+    const tag = r => S.scope !== 'mine' ? '' : r.ps.filter(p => p.q > 1e-9).length > 1 ? '<span class="tag">las dos</span>' : r.ps.find(p => p.q > 1e-9)?.s === 'com' ? '<span class="tag">común</span>' : '';
+    const act = r => `data-act="asset" data-id="${esc(r.id)}"`;
+    return `${open.length ? `<section class="card"><header><h2>${open.length} ${open.length === 1 ? 'valor' : 'valores'}</h2><label class="s mut">Ordenar por <select data-ch="sort" style="width:auto;min-height:36px;padding:4px 8px">${Object.entries({ value: 'valor', unreal: 'ganancia €', pct: 'ganancia %', day: 'última sesión', name: 'nombre' }).map(([k, v]) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label></header>
+    <div class="tw desk"><table><thead><tr><th>Valor</th><th>Acciones</th><th>Coste medio</th><th>Precio</th><th>Sesión</th><th>Coste</th><th>Valor</th><th>Ganancia</th><th>Peso</th></tr></thead><tbody>${open.map(r => `<tr ${act(r)}><td><button class="tk" ${act(r)}>${esc(r.a.name || r.id)}</button>${tag(r)}<br><span class="s mut">${esc(tick(r.id))}</span></td><td>${qt(r.q)}</td><td>${px(r.loc / r.q, r.a.cur)}</td><td title="${fd(r.pdate)}">${r.price == null ? '–' : px(r.price, r.a.cur)}${r.fromTx ? '*' : ''}</td><td class="${cls(r.dayPct * 100)}">${pc(r.dayPct)}</td><td>${eur(r.cost)}</td><td>${eur(r.value)}</td><td class="${cls(r.unreal)}">${sg(r.unreal)}<br><span class="s">${pc(r.unreal / r.cost)}</span></td><td>${pct(r.value / (z.value || 1))}</td></tr>`).join('')}<tr><td><b>Total</b></td><td></td><td></td><td></td><td></td><td><b>${eur(z.cost)}</b></td><td><b>${eur(z.value)}</b></td><td class="${cls(z.unreal)}"><b>${sg(z.unreal)}</b></td><td></td></tr></tbody></table></div>
+    <div class="cards">${open.map(r => `<button class="row" ${act(r)}><span><b>${esc(r.a.name || r.id)}</b>${tag(r)}<small>${qt(r.q)} acc. · coste ${eur(r.cost)}</small></span><span><b>${eur(r.value)}</b><small class="${cls(r.unreal)}">${sg(r.unreal)} (${pc(r.unreal / r.cost)})</small></span></button>`).join('')}</div>
+    ${open.some(r => r.fromTx) ? '<p class="s mut">* Sin cotización: precio de tu última operación.</p>' : ''}</section>` : ''}
+    ${watch.length ? `<section class="card"><header><h2>En seguimiento</h2></header>${watch.map(r => `<button class="row" style="display:flex;justify-content:space-between;width:100%;background:none;border:0;padding:10px 0;text-align:left" ${act(r)}><span><b>${esc(r.a.name || r.id)}</b></span><span>${r.price == null ? 'Sin precio' : px(r.price, r.a.cur)} <span class="${cls(r.dayPct * 100)}">${pc(r.dayPct)}</span></span></button>`).join('')}</section>` : ''}
+    ${shut.length ? `<section class="card"><header><h2>Posiciones cerradas (${shut.length})</h2><button class="btn sm" data-act="closed">${S.closed ? 'Esconder' : 'Ver'}</button></header>${S.closed ? `<table><tbody>${shut.map(r => `<tr ${act(r)}><td><button class="tk" ${act(r)}>${esc(r.a.name || r.id)}</button></td><td class="${cls(r.total)}">${sg(r.total)}</td></tr>`).join('')}</tbody></table>` : ''}</section>` : ''}
+    <button class="btn" data-act="newasset">Seguir un valor sin comprarlo</button> ${S.demo ? '' : '<button class="btn" data-act="prices">Actualizar precios</button>'}`;
+  },
+  movs() {
+    const parts = partsOf(S.scope), f = S.filt || '', ty = S.fty || ''; const l = parts.flatMap(({ doc, s }) => E.live(doc.tx).map(t => ({ ...t, s }))); if (!l.length) return empty('Compras, ventas y dividendos salen aquí.') + `<button class="btn" data-act="import">Importar de un CSV</button>`;
+    const ls = E.sortTx(l).reverse().filter(t => (!ty || t.type === ty) && (!f || ((t.asset ? aName(t.s, t.asset) + ' ' + t.asset : '') + ' ' + (t.note || '') + ' ' + t.date).toLowerCase().includes(f.toLowerCase()))), lim = S.lim || 100;
+    const desc = t => t.type === 'split' ? `${N.q.format(t.ratio)} por cada 1` : t.type === 'scrip' ? `+${qt(t.qty)}` : t.qty ? `${qt(t.qty)} × ${px(t.price, docOf(t.s).assets[t.asset]?.cur || 'EUR')}` : '';
+    const val = t => t.type === 'settle' ? eur(t.amount) : ['split', 'scrip'].includes(t.type) ? '' : sg(E.cash(t));
+    return `<section class="card"><header style="flex-wrap:nowrap"><input type="search" placeholder="Buscar" aria-label="Buscar movimientos" value="${esc(f)}" data-in="filt"><select data-ch="fty" aria-label="Tipo" style="width:auto"><option value="">Todos</option>${Object.entries(TYPES).map(([k, v]) => `<option value="${k}" ${ty === k ? 'selected' : ''}>${v}</option>`).join('')}</select></header><div id="mv">
+    ${ls.slice(0, lim).map(t => `<button class="row mvr" data-act="edit" data-s="${t.s}" data-id="${esc(t.id)}"><span><b>${t.asset ? esc(aName(t.s, t.asset)) : TYPES[t.type]}</b>${t.s === 'com' ? '<span class="tag">común</span>' : ''}<small>${fd(t.date)} · ${t.asset ? TYPES[t.type] + ' ' : ''}${desc(t)}${t.s === 'com' && ['a', 'b'].includes(t.paidBy) ? ` · ${t.type === 'buy' || t.type === 'fee' || t.type === 'settle' ? 'pagó' : 'cobró'} ${esc(nm(t.paidBy))}` : ''}${t.note ? ' · ' + esc(t.note) : ''}</small></span><span>${val(t)}</span></button>`).join('') || '<p class="mut">Nada coincide con esa búsqueda.</p>'}${ls.length > lim ? `<button class="btn" data-act="lim">Ver más (${ls.length - lim})</button>` : ''}</div></section>
+    <p class="s mut" style="margin-bottom:10px">En la parte común, los importes son del total, no de tu mitad.</p><button class="btn" data-act="import">Importar CSV</button> <button class="btn" data-act="csv">Exportar CSV</button>`;
+  },
+  objetivos() {
+    const T = today(), gs = ['ind', 'com'].flatMap(s => E.live(docOf(s).goals).map(g => ({ ...g, s }))).filter(g => g.scope === S.scope);
+    const sec = { value: 'Valor de la cartera', div: 'Dividendos', contrib: 'Aportaciones', price: 'Precio objetivo', weight: 'Peso máximo' };
+    return Object.entries(sec).map(([k, t]) => { const l = gs.filter(g => g.type === k); return l.length ? `<section class="card"><header><h2>${t}</h2></header>${l.map(g => goalRow(g, T)).join('')}</section>` : ''; }).join('') + (gs.length ? `<button class="btn p" data-act="goal">Nuevo objetivo</button>` : empty('Pon una meta para «' + SCN()[S.scope] + '» y verás cuánto falta y a qué ritmo vas.', 'Nuevo objetivo', 'goal'));
+  },
+  divs() {
+    const { parts, T, pos, z } = ctx(); charts.length = 0; const fc = E.divForecast(pos, T), Y = T.slice(0, 4), all = parts.flatMap(({ doc, k, s }) => E.live(doc.tx).filter(t => t.type === 'div').map(t => ({ ...t, k, s }))), sum = (f, g = t => t.gross * (t.fx || 1)) => all.filter(f).reduce((a, t) => a + g(t) * t.k, 0);
+    if (!all.length && !fc.total) return empty('Apunta un dividendo cobrado, o pon el dividendo anual en la ficha de cada acción, y verás el calendario.');
+    const past = Array.from({ length: 12 }, (_, i) => E.addMonths(T.slice(0, 8) + '01', i - 12).slice(0, 7)), rows = past.map(m => ({ l: MES[+m.slice(5) - 1], full: fm(m), vals: [sum(t => t.date.startsWith(m))] })), r2 = Object.entries(fc.months).map(([m, v]) => ({ l: MES[+m.slice(5) - 1], full: fm(m), vals: [v] })), years = [...new Set(all.map(t => t.date.slice(0, 4)))].sort().reverse();
+    const js = joined(pos).map(r => ({ r, ann: r.ps.reduce((a, p) => a + (fc.by[p.s + '|' + r.id] || 0), 0) })).filter(x => x.ann || x.r.divNet).sort((a, b) => b.ann - a.ann);
+    return `<div class="stats"><div><span>Cobrado en ${Y} (bruto)</span><b>${eur(sum(t => t.date.startsWith(Y)))}</b></div><div><span>Próximos 12 meses</span><b>${eur(fc.total)}</b></div><div><span>Sobre valor actual</span><b>${pct(fc.total / (z.value || 1))}</b></div><div><span>Sobre tu coste</span><b>${pct(fc.total / (z.cost || 1))}</b></div></div>
+    <div class="g2"><section class="card"><header><h2>Cobrado, últimos 12 meses</h2></header>${barChart(rows, [{ name: 'Cobrado', color: 'var(--s1)' }])}</section><section class="card"><header><h2>Previsto, próximos 12 meses</h2></header>${barChart(r2, [{ name: 'Previsto', color: 'var(--s1)' }])}</section></div>
+    <section class="card"><header><h2>Por valor</h2></header><div class="tw"><table><thead><tr><th>Valor</th><th>Previsto al año</th><th>Sobre precio</th><th>Sobre coste</th><th>Cobrado neto</th></tr></thead><tbody>${js.map(({ r, ann }) => `<tr data-act="asset" data-id="${esc(r.id)}"><td><button class="tk" data-act="asset" data-id="${esc(r.id)}">${esc(r.a.name || r.id)}</button></td><td>${eur(ann)}</td><td>${r.value ? pct(ann / r.value) : '–'}</td><td>${r.cost ? pct(ann / r.cost) : '–'}</td><td>${eur(r.divNet)}</td></tr>`).join('')}</tbody></table></div></section>
+    ${years.length ? `<section class="card"><header><h2>Por año</h2></header><div class="tw"><table><thead><tr><th>Año</th><th>Bruto</th><th>Retenciones</th><th>Neto</th></tr></thead><tbody>${years.map(y => { const g = sum(t => t.date.startsWith(y)), n = sum(t => t.date.startsWith(y), E.amt); return `<tr><td>${y}</td><td>${eur(g)}</td><td>${eur(g - n)}</td><td>${eur(n)}</td></tr>`; }).join('')}</tbody></table></div></section>` : ''}
+    <p class="s mut">La previsión usa el dividendo anual de la ficha de cada acción. Si no lo has puesto, repite lo cobrado en los últimos 12 meses con las acciones que tienes ahora. Ninguna empresa está obligada a mantenerlo.</p>`;
+  },
+  analisis() {
+    const { pos, z } = ctx(), rows = joined(pos).filter(r => r.q > 1e-9); if (!rows.length) return empty('Cuando tengas acciones verás aquí cómo se reparte el dinero.');
+    const by = f => { const m = {}; rows.forEach(r => { const k = f(r) || 'Sin indicar'; m[k] = (m[k] || 0) + r.value; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); }, D = { name: ['Valor', r => r.a.name || r.id], sector: ['Sector', r => r.a.sector], country: ['País', r => r.a.country], cur: ['Divisa', r => E.baseCur(r.a.cur)] }, k = S.dim || 'name', l = by(D[k][1]), mx = l[0][1];
+    const top = by(D.name[1]), t3 = top.slice(0, 3).reduce((a, x) => a + x[1], 0) / z.value, tg = meta(S.scope === 'com' ? 'com' : 'ind', 'targets', {})[S.scope] || {}, extra = E.num(S.extra || '0') || 0;
+    const rr = rows.map(r => ({ id: r.id, r, value: r.value, t: tg[r.id] || 0, px: r.price * (r.ps[0].fx) })), rb = E.rebalance(rr.filter(x => x.t > 0), extra), T = rr.reduce((a, r) => a + r.t, 0);
+    return `<section class="card"><header><h2>Cómo se reparte</h2>${seg('dim', Object.fromEntries(Object.entries(D).map(([a, b]) => [a, b[0]])), k, 1)}</header>${l.map(([n, v]) => `<div class="hb"><span>${esc(n)}</span><span class="t"><i style="width:${v / mx * 100}%"></i></span><span>${pct(v / z.value)}<br><small>${eur(v, 0)}</small></span></div>`).join('')}<p class="s mut" style="margin-top:10px">Tus ${Math.min(3, top.length)} mayores posiciones suman el ${pct(t3)}.</p></section>
+    <section class="card"><header><h2>Reequilibrar</h2><button class="btn sm" data-act="targets">${T ? 'Cambiar pesos' : 'Poner pesos objetivo'}</button></header>${!T ? '<p class="mut">Di qué porcentaje quieres en cada acción y la app calcula en cuáles meter el próximo dinero para acercarte, sin vender.</p>' : `<label class="fl" style="max-width:240px">Dinero que vas a meter (€)<input inputmode="decimal" data-in="extra" value="${esc(S.extra || '')}" placeholder="500"></label><div id="rb">${rbTable(rb, z.value, extra)}</div>${Math.abs(T - 100) > .01 ? `<p class="s mut">Tus pesos suman ${N.q.format(T)} %. Se ajustan en proporción.</p>` : ''}`}</section>`;
+  },
+  hermano() {
+    const b = E.balance(S.com), mine = me() === 'a' ? b : -b, o = esc(nm(other())), tx = E.live(S.com.tx), paid = k => tx.filter(t => t.type === 'buy').reduce((a, t) => a + E.amt(t) * (t.paidBy === k ? 1 : t.paidBy === other() && k === me() || t.paidBy === me() && k === other() ? 0 : .5), 0), act = [...Object.values(S.com.tx), ...Object.values(S.com.goals)].filter(x => x.by && x.u > 1e6).sort((a, c) => c.u - a.u).slice(0, 12);
+    return `<section class="hero"><div class="mut">Saldo con ${o}</div><div class="big">${eur(Math.abs(mine))}</div><div class="mut">${Math.abs(mine) < .01 ? 'Estáis en paz.' : mine > 0 ? `${o} te debe este dinero por movimientos de la parte común.` : `Le debes este dinero a ${o} por movimientos de la parte común.`}</div></section>
+    ${Math.abs(mine) >= .01 ? `<button class="btn p" data-act="settle" data-amt="${Math.abs(mine)}" data-who="${mine > 0 ? other() : me()}" style="margin-bottom:16px">Apuntar que ya está pagado</button>` : ''}
+    <section class="card"><header><h2>Quién ha puesto el dinero de las compras</h2></header><table><tbody>${[me(), other()].map(k => `<tr><td>${esc(nm(k))}</td><td>${eur(paid(k))}</td></tr>`).join('')}</tbody></table><p class="s mut">En cada movimiento común eliges quién paga o cobra. Si es «a medias», no cambia el saldo.</p></section>
+    ${act.length ? `<section class="card"><header><h2>Últimos cambios en la parte común</h2></header><ul class="al">${act.map(x => `<li><span>${esc(nm(x.by))} ${x.del ? 'borró' : 'guardó'} ${x.target || x.dir || x.max ? 'un objetivo' : (TYPES[x.type] || '').toLowerCase() + (x.asset ? ' de ' + esc(aName('com', x.asset)) : '')}</span><span class="s mut">${new Date(x.u).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}</span></li>`).join('')}</ul></section>` : ''}`;
+  },
+  fiscal() {
+    const parts = partsOf('mine'), ys = [...new Set(parts.flatMap(p => E.live(p.doc.tx)).map(t => t.date.slice(0, 4)))].sort().reverse(); if (!ys.length) return empty('Cuando vendas o cobres dividendos verás aquí el resumen del año.');
+    const last = String(+today().slice(0, 4) - 1), y = S.year && ys.includes(S.year) ? S.year : ys.includes(last) ? last : ys[0], f = E.fiscal(parts, y), g = f.sales.reduce((a, s) => a + s.gain, 0), t = k => f.divs.reduce((a, d) => a + d[k], 0);
+    return `<div class="scope"><label class="chk">Año <select data-ch="year" style="width:auto">${ys.map(k => `<option ${k === y ? 'selected' : ''}>${k}</option>`).join('')}</select></label><button class="btn" data-act="fcsv" data-y="${y}">Exportar CSV</button></div>
+    <div class="note"><span>Es una ayuda para preparar la declaración, no asesoramiento fiscal. Compáralo con los datos de tu bróker y de Hacienda.</span></div>
+    <div class="stats"><div><span>Ganancia o pérdida por ventas</span><b class="${cls(g)}">${sg(g)}</b></div><div><span>Dividendos brutos</span><b>${eur(t('gross'))}</b></div><div><span>Retenido fuera</span><b>${eur(t('whO'))}</b></div><div><span>Retenido en España</span><b>${eur(t('whE'))}</b></div></div>
+    <section class="card"><header><h2>Ventas</h2></header>${f.sales.length ? `<div class="tw"><table><thead><tr><th>Valor</th><th>Compra</th><th>Venta</th><th>Acciones</th><th>Valor de adquisición</th><th>Valor de transmisión</th><th>Resultado</th></tr></thead><tbody>${f.sales.map(s => `<tr><td class="w">${esc(s.a?.name || s.a?.id)}${s.near ? '<br><small>Posible regla de los dos meses</small>' : ''}</td><td>${[...new Set(s.from.map(x => fd(x.date)))].join('<br>')}</td><td>${fd(s.date)}</td><td>${qt(s.q)}</td><td>${eur(s.cost)}</td><td>${eur(s.proceeds)}</td><td class="${cls(s.gain)}">${sg(s.gain)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="mut">No hay ventas en ${y}.</p>`}</section>
+    <section class="card"><header><h2>Dividendos</h2></header>${f.divs.length ? `<div class="tw"><table><thead><tr><th>Valor</th><th>Bruto</th><th>Retenido fuera</th><th>Retenido en España</th></tr></thead><tbody>${f.divs.map(d => `<tr><td>${esc(d.a?.name || d.a?.id)}</td><td>${eur(d.gross)}</td><td>${eur(d.whO)}</td><td>${eur(d.whE)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="mut">No hay dividendos en ${y}.</p>`}${f.custody ? `<p class="s mut">Comisiones de custodia: ${eur(f.custody)}.</p>` : ''}</section>
+    <p class="s mut">Incluye todo lo individual y tu mitad de lo común. Las ventas salen de las acciones más antiguas (FIFO), mezclando las dos zonas, por eso puede no coincidir con la ganancia de cada zona por separado. Las acciones liberadas reparten el coste de las que ya tenías. «Regla de los dos meses»: has vendido con pérdida y comprado lo mismo dos meses antes o después; comprueba si puedes compensarla.</p>`;
+  },
+  ajustes() {
+    const k = keys(), b = meta('ind', 'bench'), gh = S.cfg?.mode === 'gh';
+    return `<section class="card"><header><h2>Precios</h2></header><p class="mut s" style="margin-bottom:12px">Cierres de cada día. Con el plan gratuito de EODHD tienes 20 consultas diarias y cada valor gasta una. Si sigues acciones de EE. UU., Twelve Data permite más.</p>
+    <form data-form="keys"><div class="f"><label class="fl">Clave de EODHD (todas las bolsas)<input name="eod" type="password" autocomplete="off" value="${esc(k.eod || '')}"></label><label class="fl">Clave de Twelve Data (EE. UU., opcional)<input name="td" type="password" autocomplete="off" value="${esc(k.td || '')}"></label></div><p class="s mut" style="margin-top:8px">Consíguelas en <a href="https://eodhd.com/register" target="_blank" rel="noopener">eodhd.com</a> y <a href="https://twelvedata.com/register" target="_blank" rel="noopener">twelvedata.com</a>. ${k.eod ? `Hoy este aparato lleva ${quota()} consultas a EODHD.` : ''}</p><div class="ft" style="justify-content:flex-start"><button class="btn p">Guardar claves</button><button type="button" class="btn" data-act="prices">Actualizar precios</button></div></form>${S.priceErr?.length ? `<div class="err">${S.priceErr.map(esc).join('<br>')}</div>` : ''}</section>
+    <section class="card"><header><h2>Comparar con un índice</h2></header><form data-form="bench"><div class="f"><label class="fl">Código de un ETF del índice<input name="id" placeholder="EUNL.XETRA" value="${esc(b?.id || '')}"></label><label class="fl">Nombre<input name="name" placeholder="MSCI World" value="${esc(b?.name || '')}"></label><label class="fl">Divisa<select name="cur">${CUR.map(c => `<option ${c === (b?.cur || 'EUR') ? 'selected' : ''}>${c}</option>`).join('')}</select></label></div><div class="ft" style="justify-content:flex-start"><button class="btn">Guardar</button></div></form></section>
+    <section class="card"><header><h2>Vosotros</h2></header><form data-form="people"><div class="f"><label class="fl">${me() === 'a' ? 'Tu nombre' : 'Tu hermano'}<input name="a" value="${esc(people().a)}" required></label><label class="fl">${me() === 'b' ? 'Tu nombre' : 'Tu hermano'}<input name="b" value="${esc(people().b)}" required></label></div><div class="ft" style="justify-content:flex-start"><button class="btn">Guardar</button></div></form></section>
+    <section class="card"><header><h2>Sincronización</h2></header>${gh ? `<p>Conectado a ${esc(S.cfg.repo)}. <span class="sync" style="padding:0"></span></p><p class="s mut" style="margin:6px 0 12px">Lo común lo veis los dos. Tu parte individual se guarda cifrada con tu contraseña. Si la olvidas, no se puede recuperar desde GitHub.</p><button class="btn" data-act="sync">Sincronizar ahora</button> <button class="btn" data-act="connect">Cambiar la clave de GitHub</button>` : `<p class="mut" style="margin-bottom:12px">Ahora los datos solo están en este aparato. Conéctalo con GitHub para usarlo también con tu hermano.</p><button class="btn p" data-act="connect" ${S.demo ? 'disabled' : ''}>Conectar con GitHub</button>`}</section>
+    <section class="card"><header><h2>Copias de seguridad</h2></header><p class="s mut" style="margin-bottom:12px">La copia lleva lo común y lo tuyo sin cifrar, y no incluye las claves.</p><button class="btn" data-act="backup">Descargar copia</button> <button class="btn" data-act="restore">Recuperar una copia</button> <button class="btn" data-act="csv">Exportar movimientos (CSV)</button></section>
+    <section class="card"><header><h2>Este aparato</h2></header><button class="btn d" data-act="wipe">Borrar los datos de este aparato</button></section>`;
+  }
+};
+function rbTable(rb, V, extra) { return `<div class="tw"><table><thead><tr><th>Valor</th><th>Ahora</th><th>Objetivo</th><th>Desviación</th><th>Meter</th><th>Acciones</th></tr></thead><tbody>${rb.map(x => { const now = x.value / (rb.reduce((a, r) => a + r.value, 0) || 1); return `<tr><td>${esc(x.r.a.name || x.id)}</td><td>${pct(now)}</td><td>${pct(x.w)}</td><td>${pc(now - x.w).replace('\u00a0%', ' pts')}</td><td>${extra ? eur(x.buy) : '–'}</td><td>${extra && x.px ? N.q.format(+(x.buy / x.px).toFixed(2)) : '–'}</td></tr>`; }).join('')}</tbody></table></div>`; }
+function goalRow(g, T) {
+  const parts = partsOf(g.scope, false), pos = E.portfolio(parts, env(), T), v = pos.reduce((a, p) => a + p.value, 0); let t = '', r = '', p = 0, d = '';
+  const mon = Array.from({ length: 12 }, (_, i) => E.addMonths(T.slice(0, 8) + '01', -i - 1).slice(0, 7)), fst = parts.flatMap(x => E.live(x.doc.tx)).map(x => x.date).sort()[0]?.slice(0, 7), ms = mon.filter(m => fst && m >= fst), avg = ms.length ? ms.reduce((a, m) => a + E.contrib(parts, m), 0) / ms.length : 0;
+  if (g.type === 'value') {
+    t = g.name || `Llegar a ${eur(g.target, 0)}`; p = v / g.target; r = `${eur(v, 0)} de ${eur(g.target, 0)}`; const ret = (g.ret || 0) / 100; if (v >= g.target) d = 'Conseguido.'; else {
+      if (g.date) { const n = Math.round(E.days(T, g.date) / 30.44), m = E.monthly(v, g.target, n, ret); d = m == null ? `La fecha (${fd(g.date)}) ya ha pasado. ` : m === 0 ? `Con esa rentabilidad llegarías antes del ${fd(g.date)} sin meter más. ` : `Para llegar el ${fd(g.date)} harían falta ${eur(m, 0)} al mes. `; }
+      const n = avg > 0 || ret > 0 ? E.monthsTo(v, g.target, Math.max(0, avg), ret) : null; d += n != null ? `A tu ritmo medio (${eur(Math.max(0, avg), 0)} al mes) sería en ${fm(E.addMonths(T, n))}.` : 'Todavía no hay aportaciones para calcular tu ritmo.'; d += ` Supone un ${N.q.format(g.ret || 0)} % anual, que no está garantizado.`;
+    }
+  } else if (g.type === 'div') { const f = E.divForecast(pos, T).total, Y = T.slice(0, 4), c = parts.reduce((a, x) => a + E.live(x.doc.tx).filter(y => y.type === 'div' && y.date.startsWith(Y)).reduce((q, y) => q + y.gross * (y.fx || 1) * x.k, 0), 0); t = g.name || `${eur(g.target, 0)} brutos al año`; p = f / g.target; r = `${eur(f, 0)} previstos`; const y = v ? f / v : 0; d = `Cobrado en ${Y}: ${eur(c)}.` + (f < g.target && y > 0 ? ` Con el rendimiento actual (${pct(y)}) harían falta unos ${eur((g.target - f) / y, 0)} más invertidos.` : f >= g.target ? ' Conseguido.' : ''); }
+  else if (g.type === 'contrib') { const pr = g.per === 'y' ? T.slice(0, 4) : T.slice(0, 7), c = E.contrib(parts, pr); t = g.name || `Meter ${eur(g.target, 0)} al ${g.per === 'y' ? 'año' : 'mes'}`; p = c / g.target; r = `${eur(c, 0)} ${g.per === 'y' ? 'este año' : 'este mes'}`; if (g.per !== 'y' && ms.length) { const ok = ms.slice(0, 6).filter(m => E.contrib(parts, m) >= g.target).length; d = `Cumplido ${ok} de los últimos ${Math.min(6, ms.length)} meses. `; } d += 'Cuenta las compras menos las ventas.'; }
+  else if (g.type === 'price') { const x = pos.find(q => q.a.id === g.asset) || E.portfolio([{ doc: docOf(g.s), k: 1, s: g.s }], env(), T).find(q => q.a.id === g.asset), c = x?.a.cur || 'EUR', hit = x?.price && (g.dir === 'sell' ? x.price >= g.price : x.price <= g.price); t = `${esc(aName(g.s, g.asset))}: ${g.dir === 'sell' ? 'vender' : 'comprar'} a ${px(g.price, c)}`; r = x?.price ? `Ahora ${px(x.price, c)}` : 'Sin precio'; p = null; d = !x?.price ? '' : hit ? 'Ha llegado a tu precio.' : `Tiene que ${g.dir === 'sell' ? 'subir' : 'bajar'} un ${pct(Math.abs(g.price / x.price - 1))}.`; }
+  else { const w = pos.filter(q => q.a.id === g.asset).reduce((a, q) => a + q.value, 0) / (v || 1); t = `${esc(aName(g.s, g.asset))}: como mucho el ${N.q.format(g.max)} %`; r = `Ahora ${pct(w)}`; p = null; d = w > g.max / 100 ? `Te pasas en ${eur((w - g.max / 100) * v, 0)}.` : 'Dentro del límite.'; }
+  if (g.name) t = esc(g.name);
+  return `<div class="goal"><div class="r"><b>${t}</b><span>${r}</span></div>${p == null ? '' : `<div class="bar" role="progressbar" aria-valuenow="${Math.round(Math.max(0, p) * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(0, Math.min(1, p)) * 100}%"></i></div>`}<div class="r s mut"><span>${p == null ? '' : pct(Math.max(0, p)) + '. '}${d}</span><button class="btn q sm" data-act="goal" data-s="${g.s}" data-id="${esc(g.id)}">Editar</button></div></div>`;
+}
+// ---------- Fichas, formularios y acciones ----------
+function welcome() {
+  $('#app').innerHTML = `<div class="wel"><h1>Tus acciones, las tuyas y las que llevas a medias</h1><p class="mut" style="margin-bottom:18px">Coste, valor, dividendos y objetivos, con la parte común al 50 %.</p>
+  <button class="btn p" data-act="connect">Conectar con GitHub<small>Para usarla tu hermano y tú, cada uno en sus aparatos</small></button><button class="btn" data-act="local">Empezar solo en este aparato<small>Puedes conectarla más adelante sin perder nada</small></button><button class="btn" data-act="demo">Ver un ejemplo<small>Con empresas y datos inventados</small></button></div>`; $('#app').dataset.v = '';
+}
+const opt = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${esc(k)}" ${k === v ? 'selected' : ''}>${esc(t)}</option>`).join('');
+const err = (f, m) => { let e = $('.err', f); if (!e) { e = document.createElement('div'); e.className = 'err'; e.setAttribute('role', 'alert'); $('.ft', f).before(e); } e.textContent = m; return false; };
+const val = (f, n) => f.elements[n]?.value.trim() ?? '';
+const knownAssets = s => { const m = {}; for (const z of [s, s === 'com' ? 'ind' : 'com']) for (const a of E.live(docOf(z).assets)) m[a.id] ||= a; return m; };
+
+function txForm(t, s, pre = {}) {
+  const ed = !!t; s ||= S.scope === 'com' ? 'com' : 'ind'; t ||= { type: 'buy', date: today(), paidBy: 'h', ...pre };
+  const d = dialog(`<form novalidate><h2>${ed ? 'Editar movimiento' : 'Nuevo movimiento'}</h2><div class="f">
+  <div class="x">${ed ? `<span class="mut">Parte ${s === 'com' ? 'común' : 'individual'}</span><input type="hidden" name="s" value="${s}">` : `<div class="seg" role="radiogroup" aria-label="Zona">${['ind', 'com'].map(k => `<button type="button" data-z="${k}" aria-pressed="${s === k}">${k === 'ind' ? 'Individual' : 'Común'}</button>`).join('')}</div><input type="hidden" name="s" value="${s}">`}</div>
+  <label class="fl">Tipo<select name="type"></select></label><label class="fl">Fecha<input type="date" name="date" value="${t.date}" max="${today()}"></label>
+  <div class="x" data-f="asset" style="display:contents"><label class="fl x">Valor<select name="asset"></select></label></div>
+  <div data-f="new" class="x f" style="grid-template-columns:1fr 1fr"><label class="fl x">Nombre de la empresa<input name="name" placeholder="Por ejemplo, Iberdrola"></label><label class="fl">Ticker<input name="tick" placeholder="IBE" autocapitalize="characters" autocomplete="off"></label><label class="fl">Bolsa<select name="mk">${opt(Object.fromEntries(Object.entries(MK).map(([k, v]) => [k, v[0]])), 'MC')}</select></label><label class="fl">Divisa<select name="cur">${CUR.map(c => `<option>${c}</option>`).join('')}</select></label><label class="fl">Sector (opcional)<input name="sector" list="secs"></label><datalist id="secs">${['Energía', 'Finanzas', 'Tecnología', 'Salud', 'Consumo', 'Industria', 'Inmobiliario', 'Telecomunicaciones', 'Materiales', 'Servicios públicos', 'ETF'].map(x => `<option>${x}</option>`).join('')}</datalist></div>
+  <label class="fl" data-f="qty"><span data-l="qty">Acciones</span><input name="qty" inputmode="decimal" value="${inp(t.qty)}"></label><label class="fl" data-f="price"><span>Precio por acción <span class="cu"></span></span><input name="price" inputmode="decimal" value="${inp(t.price)}"></label>
+  <label class="fl" data-f="gross"><span>Importe bruto total <span class="cu"></span></span><input name="gross" inputmode="decimal" value="${inp(t.gross)}"></label><label class="fl" data-f="whO"><span>Retenido fuera <span class="cu"></span></span><input name="whO" inputmode="decimal" value="${inp(t.whO)}" placeholder="0"></label><label class="fl" data-f="whE">Retenido en España (€)<input name="whE" inputmode="decimal" value="${inp(t.whE)}" placeholder="0"></label>
+  <label class="fl" data-f="ratio">Acciones nuevas por cada una antigua<input name="ratio" inputmode="decimal" value="${inp(t.ratio)}" placeholder="2"></label><label class="fl" data-f="amount">Importe (€)<input name="amount" inputmode="decimal" value="${inp(t.amount)}"></label>
+  <label class="fl" data-f="fee">Comisiones (€)<input name="fee" inputmode="decimal" value="${inp(t.fee)}" placeholder="0"></label>
+  <label class="fl" data-f="fx"><span>Cambio: euros por 1 <span class="c1u"></span></span><input name="fx" inputmode="decimal" value="${t.fx && t.fx !== 1 ? inp(t.fx) : ''}"><small class="fxm"></small></label>
+  <label class="fl" data-f="paidBy"><span data-l="paid">Quién paga</span><select name="paidBy"></select></label>
+  <label class="fl x">Nota (opcional)<textarea name="note" placeholder="Por qué compraste, qué esperas…">${esc(t.note || '')}</textarea></label><div class="calc x" hidden></div></div>
+  <div class="ft">${ed ? '<button type="button" class="btn d" data-x="del">Borrar</button>' : ''}<span class="sp"></span><button type="button" class="btn" data-x="no">Cancelar</button><button class="btn p">Guardar</button></div></form>`);
+  const f = $('form', d), F = n => f.elements[n], n = k => E.num(val(f, k)); let fxTouched = ed && !!t.fx, curSel = t.asset;
+  const SHOW = { buy: 'asset qty price fee fx paidBy', sell: 'asset qty price fee fx paidBy', div: 'asset gross whO whE fx paidBy', split: 'asset ratio', scrip: 'asset qty', fee: 'asset amount paidBy', settle: 'amount paidBy' };
+  const isNew = () => F('asset').value === '__new' && SHOW[F('type').value].includes('asset');
+  const cur = () => isNew() ? val(f, 'cur') : knownAssets(val(f, 's'))[F('asset').value]?.cur || 'EUR';
+  function shape() {
+    const s = val(f, 's'), ty = F('type').value || t.type, types = { ...TYPES }; if (s !== 'com') delete types.settle;
+    F('type').innerHTML = opt(types, types[ty] ? ty : 'buy'); const T = F('type').value, as = knownAssets(s), need = T === 'fee';
+    F('asset').innerHTML = (need ? '<option value="">Toda la cuenta</option>' : '') + opt(Object.fromEntries(Object.values(as).sort((a, b) => (a.name || a.id).localeCompare(b.name || b.id)).map(a => [a.id, (a.name || a.id) + ' (' + tick(a.id) + ')'])), curSel) + (ed ? '' : `<option value="__new" ${curSel === '__new' ? 'selected' : ''}>Otro valor nuevo…</option>`);
+    if (!curSel && need) F('asset').value = '';
+    const sh = SHOW[T].split(' '); $$('[data-f]', f).forEach(x => { const k = x.dataset.f; let on = sh.includes(k); if (k === 'new') on = isNew(); if (k === 'fx') on = on && cur() !== 'EUR'; if (k === 'whO') on = on && cur() !== 'EUR' || on && !isNew() && !/\.(MC|OT)$/.test(F('asset').value); if (k === 'paidBy') on = on && s === 'com'; x.style.display = on ? (k === 'asset' ? 'contents' : '') : 'none'; });
+    const pv = F('paidBy').value || t.paidBy || 'h', P = people(); F('paidBy').innerHTML = opt(T === 'settle' ? { a: `${P.a} paga a ${P.b}`, b: `${P.b} paga a ${P.a}` } : { h: 'A medias', a: P.a, b: P.b }, pv); if (T === 'settle' && !['a', 'b'].includes(F('paidBy').value)) F('paidBy').value = me();
+    $('[data-l=paid]', f).textContent = T === 'sell' || T === 'div' ? 'Quién cobra' : 'Quién paga'; $('[data-l=qty]', f).textContent = T === 'scrip' ? 'Acciones gratis recibidas' : 'Acciones';
+    const c = cur(); $$('.cu', f).forEach(x => x.textContent = `(${c === 'EUR' ? '€' : c})`); $('.c1u', f).textContent = c; if (c !== 'EUR' && !fxTouched) getFx(); calc();
+  }
+  let fxReq = 0; async function getFx() { const c = cur(), dt = val(f, 'date'), q = ++fxReq; if (!dt || !['buy', 'sell', 'div'].includes(F('type').value)) return; if (S.demo) { F('fx').value = inp(E.fxAt(env(), c, dt) || ''); return calc(); } $('.fxm', f).textContent = 'Buscando el cambio de ese día…'; try { const v = await fxDay(c, dt); if (q !== fxReq || fxTouched) return; if (v) { F('fx').value = inp(+v.toFixed(6)); $('.fxm', f).textContent = 'Cambio oficial de ese día. Pon el de tu bróker si lo sabes.'; } else throw 0; } catch { if (q === fxReq) $('.fxm', f).textContent = 'No se ha podido buscar. Escríbelo a mano.'; } calc(); }
+  function read() { const T = F('type').value, o = { ...(ed ? t : { id: uid(), c: Date.now() }), type: T, date: val(f, 'date'), note: val(f, 'note') }; delete o.s; for (const k of ['qty', 'price', 'gross', 'whO', 'whE', 'ratio', 'amount', 'fee', 'fx', 'paidBy', 'asset']) delete o[k]; const sh = SHOW[T].split(' '); for (const k of ['qty', 'price', 'gross', 'ratio', 'amount']) if (sh.includes(k)) o[k] = n(k); for (const k of ['whO', 'whE', 'fee']) if (sh.includes(k)) o[k] = n(k) || 0; if (sh.includes('fx')) o.fx = cur() === 'EUR' ? 1 : n('fx'); if (sh.includes('paidBy') && val(f, 's') === 'com') o.paidBy = F('paidBy').value; if (sh.includes('asset') && F('asset').value) o.asset = F('asset').value; return o; }
+  function calc() { const o = read(), c = $('.calc', f), v = E.amt(o), ok = ['buy', 'sell', 'div'].includes(o.type) && isFinite(v) && v !== 0; c.hidden = !ok; if (ok) c.textContent = `${o.type === 'buy' ? 'Coste total' : o.type === 'sell' ? 'Recibes' : 'Neto'}: ${N.e2.format(v)} €` + (val(f, 's') === 'com' ? ` · tu mitad: ${N.e2.format(v / 2)} €` : ''); }
+  f.onclick = e => { const z = e.target.dataset?.z; if (z) { F('s').value = z; $$('[data-z]', f).forEach(b => b.setAttribute('aria-pressed', b.dataset.z === z)); shape(); } const x = e.target.dataset?.x; if (x === 'no') closeDlg(); if (x === 'del') { closeDlg(); remove(s, 'tx', t.id, 'Movimiento borrado.'); } };
+  f.onchange = e => { const k = e.target.name; if (k === 'asset') { curSel = e.target.value; fxTouched = false; } if (k === 'mk') F('cur').value = MK[e.target.value][1]; if (k === 'cur' || k === 'mk' || k === 'date') { if (!ed) fxTouched = false; } if (['type', 'asset', 'mk', 'cur', 'date'].includes(k)) shape(); };
+  f.oninput = e => { if (e.target.name === 'fx') fxTouched = true; calc(); };
+  f.onsubmit = e => {
+    e.preventDefault(); const z = val(f, 's'), o = read(), T = o.type; if (!o.date) return err(f, 'Falta la fecha.'); if (o.date > today()) return err(f, 'La fecha no puede ser futura.');
+    for (const [k, l] of [['qty', 'el número de acciones'], ['price', 'el precio'], ['gross', 'el importe bruto'], ['ratio', 'la proporción del split'], ['amount', 'el importe'], ['fx', 'el cambio de divisa']]) if (k in o && !(o[k] > 0)) return err(f, 'Falta ' + l + ', o no es un número válido.');
+    for (const k of ['fee', 'whO', 'whE']) if (o[k] < 0) return err(f, 'Las comisiones y retenciones van en positivo.');
+    if (isNew()) { const a = newAsset(f); if (typeof a === 'string') return err(f, a); o.asset = a.id; ensure(z, a); } else if (SHOW[T].includes('asset') && T !== 'fee') { if (!o.asset) return err(f, 'Elige un valor.'); ensure(z, knownAssets(z)[o.asset]); }
+    if (['sell', 'split', 'scrip', 'buy'].includes(T) && o.asset) { const l = E.live(docOf(z).tx).filter(x => x.asset === o.asset && x.id !== o.id); const bad = E.run([...l, o]).over, was = E.run(ed ? [...l, t] : l).over; if (bad && !was) return err(f, T === 'sell' ? 'Vendes más acciones de las que tenías en esa fecha en la parte ' + (z === 'com' ? 'común.' : 'individual.') : 'En esa fecha no cuadra con el resto de movimientos de este valor.'); }
+    put(z, 'tx', o); closeDlg(); render(); toast('Guardado.'); refreshPrices();
+  };
+  if (!t.asset && !Object.keys(knownAssets(s)).length) curSel = '__new'; F('type').innerHTML = opt(TYPES, t.type); shape();
+}
+function newAsset(f) { const tk = val(f, 'tick').toUpperCase().replace(/\s/g, ''), mk = val(f, 'mk'); if (!tk) return 'Falta el ticker.'; if (!/^[A-Z0-9.\-]+$/.test(tk)) return 'El ticker solo puede llevar letras, números, puntos y guiones.'; const suf = '.' + mk, id = tk.endsWith(suf) ? tk : tk.replace(/\./g, '-') + suf; return { id, name: val(f, 'name') || tk, cur: val(f, 'cur'), sector: val(f, 'sector') }; }
+function ensure(s, a) { const x = docOf(s).assets[a.id]; if (x && !x.del) return; const { u, by, del, ...r } = a; put(s, 'assets', r); const o = docOf(s === 'com' ? 'ind' : 'com').prices[a.id]; if (o && !docOf(s).prices[a.id]) docOf(s).prices[a.id] = structuredClone(o); }
+
+function assetForm(id, watch) {
+  const s0 = ['com', 'ind'].find(s => docOf(s).assets[id] && !docOf(s).assets[id].del), a = id ? { ...docOf(s0).assets[id] } : { cur: 'EUR' };
+  const d = dialog(`<form novalidate><h2>${id ? 'Ficha de ' + esc(a.name || id) : 'Seguir un valor'}</h2><div class="f"><label class="fl x">Nombre<input name="name" value="${esc(a.name || '')}"></label>${id ? '' : `<label class="fl">Ticker<input name="tick" autocapitalize="characters" autocomplete="off" placeholder="IBE"></label><label class="fl">Bolsa<select name="mk">${opt(Object.fromEntries(Object.entries(MK).map(([k, v]) => [k, v[0]])), 'MC')}</select></label>`}<label class="fl">Divisa<select name="cur" ${id ? 'disabled' : ''}>${CUR.map(c => `<option ${c === a.cur ? 'selected' : ''}>${c}</option>`).join('')}</select></label><label class="fl">Sector<input name="sector" value="${esc(a.sector || '')}"></label><label class="fl">País<input name="country" value="${esc(a.country || '')}"></label><label class="fl">ISIN<input name="isin" value="${esc(a.isin || '')}"></label>
+  <label class="fl x">Dividendo anual bruto por acción (${esc(a.cur)})<input name="divYear" inputmode="decimal" value="${inp(a.divYear)}"></label><fieldset class="x" style="border:0;padding:0;margin:0"><legend class="s mut">Meses en que paga</legend><div class="mon">${MES.map((m, i) => `<label><input type="checkbox" name="m" value="${i + 1}" ${a.divMonths?.includes(i + 1) ? 'checked' : ''}>${m}</label>`).join('')}</div></fieldset>
+  ${id ? '<label class="fl x">Precio de hoy, a mano<input name="man" inputmode="decimal"><small>Solo si no llega la cotización</small></label><label class="chk x"><input type="checkbox" name="noapi" ' + (a.noapi ? 'checked' : '') + '>No buscar su precio en internet</label>' : ''}<label class="fl x">Notas<textarea name="note">${esc(a.note || '')}</textarea></label></div>
+  <div class="ft">${id && !['ind', 'com'].some(s => E.live(docOf(s).tx).some(t => t.asset === id)) ? '<button type="button" class="btn d" data-x="del">Quitar</button>' : ''}<span class="sp"></span><button type="button" class="btn" data-x="no">Cancelar</button><button class="btn p">Guardar</button></div></form>`);
+  const f = $('form', d); f.onclick = e => { const x = e.target.dataset?.x; if (x === 'no') closeDlg(); if (x === 'del') { closeDlg(); remove(s0, 'assets', id, 'Valor quitado.'); } }; f.onchange = e => { if (e.target.name === 'mk') f.elements.cur.value = MK[e.target.value][1]; };
+  f.onsubmit = e => { e.preventDefault(); const o = { name: val(f, 'name'), sector: val(f, 'sector'), country: val(f, 'country'), isin: val(f, 'isin').toUpperCase(), note: val(f, 'note'), divYear: E.num(val(f, 'divYear')) || 0, divMonths: $$('[name=m]:checked', f).map(x => +x.value) }; const man = id ? E.num(val(f, 'man')) : NaN; if (id) { o.noapi = f.elements.noapi.checked; for (const s of ['ind', 'com']) if (docOf(s).assets[id] && !docOf(s).assets[id].del) put(s, 'assets', { ...docOf(s).assets[id], ...o, name: o.name || tick(id) }); if (man > 0) manualPrice(s0, id, man); } else { const n = newAsset(f); if (typeof n === 'string') return err(f, n); const z = S.scope === 'com' ? 'com' : 'ind'; if (knownAssets(z)[n.id]) return err(f, 'Ese valor ya está en la app.'); put(z, 'assets', { ...o, ...n, country: o.country }); } closeDlg(); render(); toast('Guardado.'); refreshPrices(); };
+}
+function assetView(id) {
+  const T = today(), pos = E.portfolio([...partsOf('ind'), ...partsOf('com', false)], env(), T).filter(p => p.a.id === id); if (!pos.length) return; const a = pos[0].a, r = pos[0], own = pos.filter(p => p.q > 1e-9); charts.length = 0;
+  const cl = (docOf(pos[0].s).prices[id]?.d || []).slice(-260), g = ['ind', 'com'].flatMap(s => E.live(docOf(s).goals).filter(x => x.asset === id).map(x => ({ ...x, s })));
+  const tx = ['ind', 'com'].flatMap(s => E.live(docOf(s).tx).filter(t => t.asset === id).map(t => ({ ...t, s })));
+  const d = dialog(`<div class="in"><header style="display:flex;justify-content:space-between;gap:12px;margin-bottom:14px"><div><h2 style="margin:0">${esc(a.name || id)}</h2><span class="mut s">${esc(tick(id))} · ${esc(MK[id.split('.').pop()]?.[0] || '')}${a.sector ? ' · ' + esc(a.sector) : ''}</span></div><button class="btn" data-act="close">Cerrar</button></header>
+  <p style="margin-bottom:14px"><b style="font-size:1.5rem">${r.price == null ? 'Sin precio' : px(r.price, a.cur)}</b> <span class="${cls(r.dayPct * 100)}">${pc(r.dayPct)}</span> <span class="mut s">${r.pdate ? (r.fromTx ? 'tu última operación, ' : 'cierre del ') + fd(r.pdate) : ''}</span></p>
+  ${cl.length > 2 ? lineChart(cl.map(x => ({ d: x[0], p: x[1] })), [{ k: 'p', name: 'Precio', color: 'var(--s1)', area: 1 }], a.cur) : ''}
+  ${pos.filter(p => p.txs.length).map(p => `<h2 style="font-size:1rem;margin:18px 0 4px">${p.s === 'com' ? 'Común (total de los dos)' : 'Individual'}</h2><table><tbody>${[['Acciones', qt(p.q)], ['Coste', eur(p.cost)], ['Valor', eur(p.value)], ['Ganancia sin vender', `<span class="${cls(p.unreal)}">${sg(p.unreal)} (${pc(p.unreal / p.cost)})</span>`], ...(a.cur !== 'EUR' && p.q ? [['De ella, por la divisa', `<span class="${cls(p.curGain)}">${sg(p.curGain)}</span>`]] : []), ['Ventas cerradas', sg(p.realized)], ['Dividendos netos', eur(p.divNet)], ['Ganancia total', `<b class="${cls(p.total)}">${sg(p.total)}</b>`]].map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</tbody></table>${p.lots.length ? `<details><summary>Lotes de compra (${p.lots.length})</summary><div class="tw"><table><thead><tr><th>Fecha</th><th>Acciones</th><th>Coste</th><th>Ahora</th></tr></thead><tbody>${p.lots.map(l => `<tr><td>${fd(l.date)}</td><td>${qt(l.q)}</td><td>${eur(l.cost)}</td><td class="${cls(l.q * p.price * p.fx - l.cost)}">${sg(l.q * p.price * p.fx - l.cost)}</td></tr>`).join('')}</tbody></table></div></details>` : ''}`).join('')}
+  ${own.length ? `<h2 style="font-size:1rem;margin:20px 0 8px">¿Y si vendo?</h2><div class="f" id="sim">${own.length > 1 ? `<label class="fl x">Zona<select data-sim="s">${opt({ ind: 'Individual', com: 'Común' }, own[0].s)}</select></label>` : `<input type="hidden" data-sim="s" value="${own[0].s}">`}<label class="fl">Acciones<input data-sim="q" inputmode="decimal" value="${inp(own[0].q)}"></label><label class="fl">Precio (${esc(a.cur)})<input data-sim="p" inputmode="decimal" value="${inp(r.price)}"></label><div class="calc x" id="simr"></div></div>` : ''}
+  ${g.length ? `<h2 style="font-size:1rem;margin:20px 0 8px">Objetivos</h2>${g.map(x => goalRow(x, T)).join('')}` : ''}${a.note ? `<h2 style="font-size:1rem;margin:20px 0 4px">Notas</h2><p style="white-space:pre-wrap">${esc(a.note)}</p>` : ''}
+  ${tx.length ? `<details><summary>Movimientos (${tx.length})</summary>${E.sortTx(tx).reverse().map(t => `<button class="row" style="display:flex;justify-content:space-between;width:100%;background:none;border:0;padding:9px 0" data-act="edit" data-s="${t.s}" data-id="${esc(t.id)}"><span>${fd(t.date)} · ${TYPES[t.type]}</span><span>${t.qty ? qt(t.qty) : ''} ${E.cash(t) ? sg(E.cash(t)) : ''}</span></button>`).join('')}</details>` : ''}
+  <div class="ft" style="justify-content:flex-start"><button class="btn p" data-act="txa" data-id="${esc(id)}">Añadir movimiento</button><button class="btn" data-act="goala" data-id="${esc(id)}">Nuevo objetivo</button><button class="btn" data-act="editasset" data-id="${esc(id)}">Editar ficha</button></div></div>`, 1);
+  wireCharts(); const sim = $('#sim', d); if (sim) { const run = () => { const s = $('[data-sim=s]', sim).value, p = pos.find(x => x.s === s), q = E.num($('[data-sim=q]', sim).value), pr = E.num($('[data-sim=p]', sim).value), R = $('#simr', sim); if (!(q > 0 && pr > 0)) { R.textContent = 'Pon acciones y precio.'; return; } if (q > p.q + 1e-9) { R.textContent = `En esa zona tienes ${qt(p.q)}.`; return; } const last = E.sortTx(p.txs).at(-1).date, x = E.run([...p.txs, { type: 'sell', id: '_', date: last > T ? last : T, qty: q, price: pr, fx: p.fx, _s: s, c: 9e15 }]).sales.at(-1); R.innerHTML = `Recibirías ${eur(x.proceeds)} y el resultado sería <b class="${cls(x.gain)}">${sg(x.gain)}</b>${s === 'com' ? ` (tu mitad: ${sg(x.gain / 2)})` : ''}. Sale de las acciones más antiguas, sin contar comisiones ni impuestos.`; }; sim.oninput = run; run(); }
+}
+function goalForm(g, s, pre = {}) {
+  const ed = !!g; g ||= { type: 'value', scope: S.scope, per: 'm', dir: 'sell', ret: 5, ...pre }; const as = { ...knownAssets('ind') };
+  const d = dialog(`<form novalidate><h2>${ed ? 'Editar objetivo' : 'Nuevo objetivo'}</h2><div class="f"><label class="fl">Tipo<select name="type" ${ed ? 'disabled' : ''}>${opt({ value: 'Valor de la cartera', div: 'Dividendos al año', contrib: 'Aportación', price: 'Precio de una acción', weight: 'Peso máximo de una acción' }, g.type)}</select></label><label class="fl">Para<select name="scope" ${ed ? 'disabled' : ''}>${opt(SCN(), g.scope)}</select></label>
+  <label class="fl x" data-g="price weight">Valor<select name="asset">${opt(Object.fromEntries(Object.values(as).map(a => [a.id, a.name || a.id])), g.asset)}</select></label><label class="fl" data-g="value div contrib">Cantidad (€)<input name="target" inputmode="decimal" value="${inp(g.target)}"></label><label class="fl" data-g="contrib">Cada<select name="per">${opt({ m: 'mes', y: 'año' }, g.per)}</select></label><label class="fl" data-g="value">Fecha (opcional)<input type="date" name="date" value="${g.date || ''}"></label><label class="fl x" data-g="value">Rentabilidad anual que supones (%)<input name="ret" inputmode="decimal" value="${inp(g.ret)}"><small>Es una suposición tuya para calcular el ritmo</small></label>
+  <label class="fl" data-g="price">Quiero<select name="dir">${opt({ buy: 'comprar si baja a', sell: 'vender si sube a' }, g.dir)}</select></label><label class="fl" data-g="price">Precio, en su divisa<input name="price" inputmode="decimal" value="${inp(g.price)}"></label><label class="fl" data-g="weight">Máximo (%)<input name="max" inputmode="decimal" value="${inp(g.max)}"></label><label class="fl x">Nombre (opcional)<input name="name" value="${esc(g.name || '')}" placeholder="Entrada del piso"></label></div><div class="ft">${ed ? '<button type="button" class="btn d" data-x="del">Borrar</button>' : ''}<span class="sp"></span><button type="button" class="btn" data-x="no">Cancelar</button><button class="btn p">Guardar</button></div></form>`);
+  const f = $('form', d), sh = () => $$('[data-g]', f).forEach(x => x.style.display = x.dataset.g.split(' ').includes(f.elements.type.value) ? '' : 'none'); f.onchange = sh; sh();
+  f.onclick = e => { const x = e.target.dataset?.x; if (x === 'no') closeDlg(); if (x === 'del') { closeDlg(); remove(s, 'goals', g.id, 'Objetivo borrado.'); } };
+  f.onsubmit = e => { e.preventDefault(); const ty = f.elements.type.value, sc = f.elements.scope.value, o = { id: g.id || uid(), type: ty, scope: sc, name: val(f, 'name') }, want = { value: ['target'], div: ['target'], contrib: ['target'], price: ['price'], weight: ['max'] }[ty][0]; o[want] = E.num(val(f, want)); if (!(o[want] > 0)) return err(f, 'Falta la cifra del objetivo.'); if (ty === 'value') { o.date = val(f, 'date'); o.ret = E.num(val(f, 'ret')) || 0; if (o.ret <= -100 || o.ret > 100) return err(f, 'Revisa la rentabilidad.'); } if (ty === 'contrib') o.per = f.elements.per.value; if (ty === 'weight' && o.max > 100) return err(f, 'El peso no puede pasar del 100 %.'); if (ty === 'price') o.dir = f.elements.dir.value; const z = s || (sc === 'com' ? 'com' : 'ind'); if (ty === 'price' || ty === 'weight') { o.asset = f.elements.asset.value; if (!o.asset) return err(f, 'Primero añade algún valor.'); if (ty === 'price') ensure(z, knownAssets(z)[o.asset]); } put(z, 'goals', o); S.scope = sc; S.view = 'objetivos'; saveUi(); closeDlg(); render(); };
+}
+function targetsForm() {
+  const { pos } = ctx(), rows = joined(pos).filter(r => r.q > 1e-9), z = S.scope === 'com' ? 'com' : 'ind', all = meta(z, 'targets', {}), cur = all[S.scope] || {};
+  const d = dialog(`<form novalidate><h2>Pesos objetivo</h2><p class="mut s" style="margin-bottom:12px">Para «${SCN()[S.scope]}». Deja vacío lo que no quieras contar.</p>${rows.map(r => `<label class="fl" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px"><span style="width:auto;margin:0">${esc(r.a.name || r.id)}</span><input style="width:96px;margin:0" name="${esc(r.id)}" inputmode="decimal" value="${inp(cur[r.id])}" aria-label="Peso de ${esc(r.a.name || r.id)} en %"></label>`).join('')}<div class="calc"></div><div class="ft"><button type="button" class="btn" data-x="no">Cancelar</button><button class="btn p">Guardar</button></div></form>`), f = $('form', d);
+  const sum = () => $('.calc', f).textContent = 'Suman ' + N.q.format(rows.reduce((a, r) => a + (E.num(f.elements[r.id].value) || 0), 0)) + ' %'; f.oninput = sum; sum(); f.onclick = e => { if (e.target.dataset?.x) closeDlg(); };
+  f.onsubmit = e => { e.preventDefault(); const o = {}; rows.forEach(r => { const v = E.num(f.elements[r.id].value); if (v > 0) o[r.id] = v; }); setMeta(z, 'targets', { ...all, [S.scope]: o }); closeDlg(); render(); };
+}
+// ---- conexión ----
+function connectForm() {
+  const c = S.cfg?.mode === 'gh' ? S.cfg : {}, P = people(), known = !!S.com.meta.people && !S.demo;
+  const d = dialog(`<form novalidate><h2>${c.repo ? 'Cambiar la conexión' : 'Conectar con GitHub'}</h2><details ${c.repo ? '' : 'open'}><summary>Cómo prepararlo (solo el primero de los dos)</summary><ol class="st s"><li>Crea un <a href="https://github.com/new" target="_blank" rel="noopener">repositorio privado</a>, por ejemplo <b>acciones-datos</b>.</li><li>Crea una <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">clave de acceso</a>: en «Repository access» elige solo ese repositorio y en permisos pon <b>Contents: Read and write</b>.</li><li>Crea otra clave igual para tu hermano y dásela en persona. Él no necesita cuenta de GitHub.</li></ol></details>
+  <div class="f"><label class="fl x">Repositorio de datos<input name="repo" placeholder="usuario/acciones-datos" autocapitalize="off" autocomplete="off" spellcheck="false" value="${esc(c.repo || '')}"></label><label class="fl x">Clave de acceso de GitHub<input name="token" type="password" autocomplete="off" value="${esc(c.token || '')}"></label>
+  <label class="fl x">Quién eres<select name="me" ${c.repo ? 'disabled' : ''}>${opt({ a: 'El primero en configurarla', b: 'El segundo' }, me())}</select></label><label class="fl x">Tu nombre<input name="nom" value="${known ? esc(nm(me())) : ''}"></label>
+  <label class="fl x">Contraseña de tu parte individual<input name="pass" type="password" autocomplete="off" value="${esc(c.pass || '')}"><small>Invéntala la primera vez y usa la misma en tus otros aparatos. Mínimo 8 caracteres. Tu hermano no la necesita.</small></label></div><p class="s mut" style="margin-top:12px">La clave y la contraseña se quedan guardadas en este aparato: no conectes la app en uno que no sea tuyo.</p><div class="ft"><button type="button" class="btn" data-x="no">Cancelar</button><button class="btn p">Conectar</button></div></form>`), f = $('form', d);
+  f.onclick = e => { if (e.target.dataset?.x) closeDlg(); };
+  f.onsubmit = async e => {
+    e.preventDefault(); const n = { mode: 'gh', repo: val(f, 'repo').replace(/^https:\/\/github\.com\//, '').replace(/\/$/, ''), token: val(f, 'token'), me: f.elements.me.value, pass: f.elements.pass.value }, nom = val(f, 'nom'); if (!/^[\w.-]+\/[\w.-]+$/.test(n.repo)) return err(f, 'Escribe el repositorio como usuario/repositorio.'); if (!n.token) return err(f, 'Falta la clave de GitHub.'); if (!nom) return err(f, 'Falta tu nombre.'); if (n.pass.length < 8) return err(f, 'La contraseña necesita al menos 8 caracteres.');
+    const b = $('.btn.p', f); b.disabled = true; b.textContent = 'Comprobando…';
+    try {
+      await GH.check(n); const old = S.cfg, oc = S.com, file = 'personal-' + n.me + '.json', r = await GH.get(n, file); if (r) await unseal(r.text, n.pass); const q = await GH.get(n, 'comun.json');
+      if (S.demo) leaveDemo(); if (old?.me && old.me !== n.me && E.live(S.com.tx).some(t => ['a', 'b'].includes(t.paidBy))) { b.disabled = false; b.textContent = 'Conectar'; return err(f, 'En este aparato ya hay movimientos comunes apuntados como «el primero». Elige esa opción.'); }
+      S.cfg = n; store.set('cfg', n); if (q) S.com = E.merge(S.com, JSON.parse(q.text)); const pp = S.com.meta.people?.v || { a: 'Mi hermano', b: 'Mi hermano' }; if (pp[n.me] !== nom) setMeta('com', 'people', { ...pp, [n.me]: nom }); store.set('com', S.com); closeDlg(); render(); await sync(); render(); if (!S.syncErr) toast('Conectado.'); refreshPrices();
+    } catch (x) { b.disabled = false; b.textContent = 'Conectar'; err(f, x.message); }
+  };
+}
+function leaveDemo() { S.demo = false; S.com = store.get('com', E.newDoc()); S.ind = store.get('ind', E.newDoc()); S.fx = store.get('fx', {}); }
+
+// ---- ficheros ----
+function save(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5e3); }
+const q = v => { v = String(v ?? ''); if (/^[=+@\t]/.test(v)) v = "'" + v; return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+const csvOut = (name, rows) => save(name, '\ufeff' + rows.map(r => r.map(q).join(';')).join('\r\n'), 'text/csv');
+const COLS = ['zona', 'fecha', 'tipo', 'ticker', 'bolsa', 'nombre', 'divisa', 'cantidad', 'precio', 'cambio', 'comision', 'bruto', 'retenido_fuera', 'retenido_espana', 'importe', 'paga_o_cobra', 'nota'];
+function exportCsv() { csvOut('movimientos.csv', [COLS, ...['ind', 'com'].flatMap(s => E.sortTx(E.live(docOf(s).tx)).map(t => { const a = docOf(s).assets[t.asset]; return [s === 'com' ? 'común' : 'individual', t.date, TYPES[t.type], t.asset ? tick(t.asset) : '', t.asset ? t.asset.split('.').pop() : '', a?.name, a?.cur, inp(t.type === 'split' ? t.ratio : t.qty), inp(t.price), t.fx && t.fx !== 1 ? inp(t.fx) : '', inp(t.fee), inp(t.gross), inp(t.whO), inp(t.whE), inp(t.amount), { a: people().a, b: people().b, h: 'a medias' }[t.paidBy] || '', t.note]; }))]); }
+function parseCsv(txt) { txt = txt.replace(/^\ufeff/, ''); const first = txt.split(/\r?\n/)[0], sep = [';', '\t', ','].sort((a, b) => first.split(b).length - first.split(a).length)[0], rows = [[]]; let c = '', Q = false; for (let i = 0; i < txt.length; i++) { const h = txt[i]; if (Q) { if (h === '"') { if (txt[i + 1] === '"') { c += '"'; i++; } else Q = false; } else c += h; } else if (h === '"') Q = true; else if (h === sep) { rows.at(-1).push(c); c = ''; } else if (h === '\n') { rows.at(-1).push(c); c = ''; rows.push([]); } else if (h !== '\r') c += h; } rows.at(-1).push(c); return { sep, rows: rows.filter(r => r.some(x => x.trim())) }; }
+const nrm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+const csvDate = s => { s = s.trim(); let m; if (m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/)) return [m[1], m[2], m[3]].map(x => x.padStart(2, '0')).join('-'); if (m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/)) return [m[3].length === 2 ? '20' + m[3] : m[3], m[2], m[1]].map(x => x.padStart(2, '0')).join('-'); return ''; };
+const csvType = s => { s = nrm(s); return /dividend/.test(s) ? 'div' : /liberad|scrip/.test(s) ? 'scrip' : /split/.test(s) ? 'split' : /ajuste/.test(s) ? 'settle' : /^(compra|buy|bought|b)\b/.test(s) ? 'buy' : /^(venta|sell|sold|s|v)\b/.test(s) ? 'sell' : /custodia|comision|fee/.test(s) ? 'fee' : ''; };
+function importForm(txt) {
+  const { sep, rows } = parseCsv(txt), H = rows[0].map(nrm), es = sep === ';';
+  const FL = { fecha: ['Fecha', /fecha|date/], tipo: ['Tipo', /tipo|type|side|operacion|accion$|action/], ticker: ['Ticker', /ticker|symbol|simbolo/], bolsa: ['Bolsa', /bolsa|mercado|exchange/], nombre: ['Nombre', /nombre|name|producto|empresa|security/], divisa: ['Divisa', /divisa|currency|moneda/], cantidad: ['Acciones', /cantidad|quantity|qty|shares|acciones|numero|titulos/], precio: ['Precio', /precio|price/], cambio: ['Cambio (€ por 1)', /^cambio|fx|tipo de cambio/], comision: ['Comisión (€)', /comision|fee|commission/], bruto: ['Bruto', /bruto|gross/], rf: ['Retenido fuera', /retenido_fuera|origen/], re: ['Retenido España', /retenido_espana|retencion/], importe: ['Importe (€)', /importe|amount|total/], pc: ['Paga o cobra', /paga_o_cobra/], nota: ['Nota', /nota|note/], zona: ['Zona', /^zona/] }, map = {}; for (const k in FL) map[k] = H.findIndex((h, i) => FL[k][1].test(h) && !Object.values(map).includes(i));
+  const d = dialog(`<div class="in"><h2>Importar movimientos</h2><div class="f"><label class="fl">Meter en<select data-i="dest">${opt({ ind: 'Individual', com: 'Común', ...(map.zona >= 0 ? { zona: 'Según la columna «zona»' } : {}) }, map.zona >= 0 ? 'zona' : S.scope === 'com' ? 'com' : 'ind')}</select></label><label class="fl">Bolsa si no aparece<select data-i="mk">${opt(Object.fromEntries(Object.entries(MK).map(([k, v]) => [k, v[0]])), 'MC')}</select></label></div><details><summary>Qué columna es cada dato</summary><div class="f">${Object.entries(FL).map(([k, v]) => `<label class="fl">${v[0]}<select data-m="${k}"><option value="-1">No está</option>${rows[0].map((h, i) => `<option value="${i}" ${map[k] === i ? 'selected' : ''}>${esc(h)}</option>`).join('')}</select></label>`).join('')}</div></details><div id="pv"></div><div class="ft"><button class="btn" data-act="close">Cancelar</button><button class="btn p" id="doimp">Importar</button></div></div>`, 1);
+  let ready = [];
+  const build = async () => {
+    $$('[data-m]', d).forEach(x => map[x.dataset.m] = +x.value); const dest = $('[data-i=dest]', d).value, dm = $('[data-i=mk]', d).value, seen = {};
+    for (const s of ['ind', 'com']) seen[s] = new Set(E.live(docOf(s).tx).map(t => [t.date, t.type, t.asset || '', +(t.qty || t.gross || t.amount || t.ratio || 0).toFixed(4)].join('|')));
+    ready = rows.slice(1).map((r, i) => { const g = k => map[k] >= 0 ? (r[map[k]] || '').trim() : '', n = k => Math.abs(E.num(g(k), es)), s = dest === 'zona' ? (/com/.test(nrm(g('zona'))) ? 'com' : 'ind') : dest, t = { id: uid() + i, c: Date.now() + i, date: csvDate(g('fecha')), type: csvType(g('tipo')) }; let e = '';
+      if (!t.type && E.num(g('cantidad'), es)) t.type = E.num(g('cantidad'), es) < 0 ? 'sell' : 'buy'; const tk = g('ticker').toUpperCase().replace(/\s/g, ''), bm = g('bolsa').toUpperCase(), mk = MK[bm] ? bm : Object.keys(MK).find(k => bm && nrm(MK[k][0]) === nrm(bm)) || (/NYSE|NASDAQ|NDQ|XNAS|XNYS/.test(bm) ? 'US' : dm); const suf = tk.match(/\.([A-Z]+)$/)?.[1]; let a = null; if (tk) { const id = suf && MK[suf] ? tk : tk.replace(/\./g, '-') + '.' + mk, c = g('divisa').toUpperCase(); a = knownAssets(s)[id] || { id, name: g('nombre') || tk, cur: CUR.includes(c) ? c : MK[id.split('.').pop()][1] }; t.asset = id; if (CUR.includes(c) && c !== a.cur) e = 'la divisa no coincide con la ficha'; }
+      if (!t.date) e = 'fecha no reconocida'; else if (t.date > today()) e = 'fecha futura'; else if (!t.type) e = 'tipo no reconocido'; else if (!a && !['fee', 'settle'].includes(t.type)) e = 'falta el ticker';
+      if (['buy', 'sell'].includes(t.type)) { t.qty = n('cantidad'); t.price = n('precio'); t.fee = n('comision') || 0; if (!(t.qty > 0 && t.price > 0)) e ||= 'faltan acciones o precio'; } if (t.type === 'scrip') { t.qty = n('cantidad'); if (!(t.qty > 0)) e ||= 'faltan acciones'; } if (t.type === 'split') { t.ratio = n('cantidad'); if (!(t.ratio > 0)) e ||= 'falta la proporción'; } if (t.type === 'div') { t.gross = n('bruto') || n('importe'); t.whO = n('rf') || 0; t.whE = n('re') || 0; if (!(t.gross > 0)) e ||= 'falta el importe'; } if (['fee', 'settle'].includes(t.type)) { t.amount = n('importe') || n('comision'); if (!(t.amount > 0)) e ||= 'falta el importe'; }
+      if (['buy', 'sell', 'div'].includes(t.type) && a) { t.fx = a.cur === 'EUR' ? 1 : n('cambio') || 0; } if (s === 'com') { const p = nrm(g('pc')); t.paidBy = p && p === nrm(people().a) ? 'a' : p && p === nrm(people().b) ? 'b' : 'h'; if (t.type === 'settle' && t.paidBy === 'h') e ||= 'no se sabe quién paga'; } else if (t.type === 'settle') e ||= 'solo va en la parte común'; if (g('nota')) t.note = g('nota');
+      const key = [t.date, t.type, t.asset || '', +(t.qty || t.gross || t.amount || t.ratio || 0).toFixed(4)].join('|'), dup = seen[s].has(key); return { t, a, s, e, dup, line: i + 2 }; });
+    const ok = ready.filter(x => !x.e && !x.dup), bad = ready.filter(x => x.e), dup = ready.filter(x => x.dup && !x.e);
+    $('#pv', d).innerHTML = `<p style="margin:14px 0 6px"><b>${ok.length} movimientos listos.</b> ${dup.length ? `${dup.length} ya estaban y no se repiten. ` : ''}${bad.length ? `${bad.length} no se pueden leer.` : ''}</p>${bad.length ? `<p class="s mut">${bad.slice(0, 5).map(x => `Fila ${x.line}: ${x.e}`).join('. ')}.</p>` : ''}<div class="tw"><table><thead><tr><th>Fecha</th><th class="l">Tipo</th><th class="l">Valor</th><th>Acciones</th><th>Precio</th></tr></thead><tbody>${ok.slice(0, 8).map(x => `<tr><td>${fd(x.t.date)}</td><td class="l">${TYPES[x.t.type]}</td><td class="l">${esc(x.t.asset || '')}</td><td>${x.t.qty ? N.q.format(x.t.qty) : ''}</td><td>${x.t.price ? N.px.format(x.t.price) : x.t.gross ? N.e2.format(x.t.gross) : ''}</td></tr>`).join('')}</tbody></table></div>${ok.length > 8 ? `<p class="s mut">Y ${ok.length - 8} más.</p>` : ''}`; $('#doimp', d).disabled = !ok.length;
+  };
+  d.onchange = build; build();
+  $('#doimp', d).onclick = async e => { e.target.disabled = true; e.target.textContent = 'Importando…'; const ok = ready.filter(x => !x.e && !x.dup); let miss = 0; const need = {}; ok.forEach(x => { if (x.t.fx === 0) { const c = E.baseCur(x.a.cur); if (!need[c] || x.t.date < need[c]) need[c] = x.t.date; } }); for (const c in need) try { await loadFx(c, E.addDays(need[c], -7)); } catch {} for (const x of ok) { if (x.t.fx === 0) { const v = E.fxAt(env(), x.a.cur, x.t.date); if (!v) { miss++; continue; } x.t.fx = +v.toFixed(6); } if (x.a) ensure(x.s, x.a); put(x.s, 'tx', x.t); } closeDlg(); render(); toast(miss ? `${ok.length - miss} importados. ${miss} sin cambio de divisa: vuelve a probar con conexión.` : `${ok.length} movimientos importados.`); refreshPrices(); };
+}
+function pick(acc, fn) { const i = document.createElement('input'); i.type = 'file'; i.accept = acc; i.onchange = async () => { if (i.files[0]) { const b = await i.files[0].arrayBuffer(); let t; try { t = new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { t = new TextDecoder('windows-1252').decode(b); } fn(t); } }; i.click(); }
+function confirmBox(t, yes, fn, danger) { const d = dialog(`<div class="in"><h2>${yes}</h2><p>${t}</p><div class="ft"><button class="btn" data-act="close">Cancelar</button><button class="btn ${danger ? 'd' : 'p'}" id="yes">${yes}</button></div></div>`); $('#yes', d).onclick = () => { closeDlg(); fn(); }; }
+
+const ACT = {
+  go(b) { S.view = b.dataset.v; closeDlg(); render(); }, more() { dialog(`<div class="in"><h2>Más</h2>${['divs', 'analisis', 'hermano', 'fiscal', 'ajustes'].map(k => `<button class="nv" style="width:100%;color:var(--ink)" data-act="go" data-v="${k}">${VIEWS[k]}</button>`).join('')}<div class="ft"><button class="btn" data-act="close">Cerrar</button></div></div>`); },
+  close: closeDlg, hide() { S.hide = !S.hide; saveUi(); render(); }, scope(b) { S.scope = b.dataset.v; saveUi(); render(); }, range(b) { S.range = b.dataset.v; saveUi(); render(); }, dim(b) { S.dim = b.dataset.v; render(); }, closed() { S.closed = !S.closed; render(); }, lim() { S.lim = (S.lim || 100) + 200; render(); },
+  tx() { txForm(); }, txa(b) { const id = b.dataset.id, s = ['com', 'ind'].filter(s => E.live(docOf(s).tx).some(t => t.asset === id)); txForm(null, s.length === 1 ? s[0] : null, { asset: id }); }, edit(b) { const t = docOf(b.dataset.s).tx[b.dataset.id]; txForm(t, b.dataset.s); }, settle(b) { txForm(null, 'com', { type: 'settle', amount: +b.dataset.amt, paidBy: b.dataset.who }); },
+  asset(b) { assetView(b.dataset.id); }, newasset() { assetForm(); }, editasset(b) { assetForm(b.dataset.id); }, goal(b) { b.dataset.id ? goalForm(docOf(b.dataset.s).goals[b.dataset.id], b.dataset.s) : goalForm(); }, goala(b) { goalForm(null, null, { type: 'price', asset: b.dataset.id }); }, targets: targetsForm,
+  prices() { if (S.demo) return toast('En el ejemplo los precios son inventados.'); toast('Buscando precios…'); refreshPrices(true); }, sync, connect: connectForm, demo() { demo(); S.view = 'resumen'; render(); }, exitdemo() { leaveDemo(); S.view = 'resumen'; render(); }, local() { S.cfg = { mode: 'local', me: 'a' }; store.set('cfg', S.cfg); render(); },
+  csv: exportCsv, import() { pick('.csv,.txt,.tsv,text/csv', importForm); }, fcsv(b) { const y = b.dataset.y, f = E.fiscal(partsOf('mine'), y); csvOut(`fiscal-${y}.csv`, [['Valor', 'ISIN', 'Fechas de compra', 'Fecha de venta', 'Acciones', 'Valor de adquisición', 'Valor de transmisión', 'Resultado', 'Posible regla de dos meses'], ...f.sales.map(s => [s.a?.name, s.a?.isin, [...new Set(s.from.map(x => x.date))].join(', '), s.date, inp(s.q), s.cost.toFixed(2).replace('.', ','), s.proceeds.toFixed(2).replace('.', ','), s.gain.toFixed(2).replace('.', ','), s.near ? 'sí' : '']), [], ['Dividendos', 'ISIN', 'Bruto', 'Retenido fuera', 'Retenido en España'], ...f.divs.map(d => [d.a?.name, d.a?.isin, ...[d.gross, d.whO, d.whE].map(v => v.toFixed(2).replace('.', ','))])]); },
+  backup() { const ind = structuredClone(S.ind); delete ind.meta.keys; save('copia-acciones.json', JSON.stringify({ app: 'cartera2', fecha: today(), com: S.com, ind }), 'application/json'); },
+  restore() { pick('.json', t => { let o; try { o = JSON.parse(t); if (o.app !== 'cartera2' || !o.com?.tx || !o.ind?.tx) throw 0; } catch { return toast('Ese archivo no es una copia de esta app.'); } confirmBox('Se juntará la copia con lo que ya tienes. Si algo está en los dos sitios, se queda la versión más reciente.', 'Recuperar copia', () => { if (S.demo) leaveDemo(); S.cfg ||= { mode: 'local', me: 'a' }; store.set('cfg', S.cfg); S.com = E.merge(S.com, o.com); S.ind = E.merge(S.ind, o.ind); persist('com'); persist('ind'); render(); toast('Copia recuperada.'); }); }); },
+  wipe() { if (S.demo) { leaveDemo(); return render(); } confirmBox(S.cfg?.mode === 'gh' ? 'Se borran de este aparato los datos y las claves. Lo ya sincronizado sigue en GitHub.' : 'Estos datos solo están en este aparato y no se podrán recuperar. Descarga antes una copia.', 'Borrar', () => { clearTimeout(pushT); ['cfg', 'com', 'ind', 'fx', 'fx0', 'ui', 'quota'].forEach(store.del); location.reload(); }, 1); }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) ACT[b.dataset.act](b); });
+document.addEventListener('change', e => { const k = e.target.dataset?.ch; if (!k) return; S[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; saveUi(); render(); });
+document.addEventListener('input', e => { const k = e.target.dataset?.in; if (!k) return; S[k] = e.target.value; if (k === 'extra' || k === 'filt') { const p = e.target.selectionStart; render(); const n = $(`[data-in=${k}]`); n.focus(); try { n.setSelectionRange(p, p); } catch {} } });
+document.addEventListener('submit', e => { const k = e.target.dataset?.form; if (!k) return; e.preventDefault(); const f = e.target; if (S.demo) return toast('Primero sal del ejemplo.'); if (k === 'keys') { setMeta('ind', 'keys', { eod: val(f, 'eod'), td: val(f, 'td') }); toast('Claves guardadas.'); refreshPrices(true); } if (k === 'people') { setMeta('com', 'people', { a: val(f, 'a') || 'Yo', b: val(f, 'b') || 'Mi hermano' }); toast('Guardado.'); } if (k === 'bench') { const id = val(f, 'id').toUpperCase(); if (id && !/^[A-Z0-9-]+\.[A-Z]+$/.test(id)) return toast('Escribe el código con su bolsa, como EUNL.XETRA.'); setMeta('ind', 'bench', id ? { id, name: val(f, 'name'), cur: val(f, 'cur') } : null); toast('Guardado.'); refreshPrices(); } render(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { sync(); refreshPrices(); } });
+let wv = innerWidth < 820; addEventListener('resize', () => { const n = innerWidth < 820; if (n !== wv) { wv = n; if (!dlgOpen()) render(); } });
+render(); if (S.cfg) (async () => { await sync(); refreshPrices(); })();
+</script></body></html>
